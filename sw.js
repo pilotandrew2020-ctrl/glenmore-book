@@ -1,7 +1,7 @@
 // Glenmore book service worker: page updates from the network, audio packs cached for offline use.
-const SHELL = 'glenmore-shell-v1';
+const SHELL = 'glenmore-shell-v2';
 const AUDIO = 'glenmore-audio-v6';
-const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const SHELL_FILES = ['./', './index.html', './glenmore/', './harbour/', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
 });

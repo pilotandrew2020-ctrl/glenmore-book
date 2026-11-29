@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1c2130">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>The Bookshop on Harbour Lane — роман B1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ece3d3; --paper:#fbf6ec; --ink:#2a2420; --muted:#7d7064; --line:#e2d5c0;
+  --accent:#9a6a22; --accent-soft:#f3e4c4; --hl:#f6dfa0; --word:#8a4f16;
+  --noir:#1c2130; --noir2:#2a3146; --gold:#d9b46a;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12141b; --paper:#1a1d26; --ink:#ece6da; --muted:#a59c8e; --line:#2c3040;
+    --accent:#d9b46a; --accent-soft:#2c2a22; --hl:#4a3d1c; --word:#e7b06a; --noir:#0d0f15; --noir2:#1a1e2a; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink)}
+body{font-family:Inter,-apple-system,Roboto,sans-serif;-webkit-text-size-adjust:100%;
+  background:var(--bg) radial-gradient(ellipse at 50% -10%,rgba(28,33,48,.18),transparent 60%) fixed}
+.top{position:sticky;top:0;z-index:5;background:var(--noir);
+  display:flex;align-items:center;gap:8px;padding:10px 12px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.top select{flex:1;font:600 14px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid #3a4258;
+  background:var(--noir2);color:#f1e7d2;min-width:0}
+.icon{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #3a4258;background:var(--noir2);color:var(--gold);border-radius:10px;
+  width:42px;height:38px;font-size:16px;cursor:pointer;flex:0 0 auto;font-weight:700}
+.page{max-width:660px;margin:0 auto;padding:16px 16px 230px}
+.cover{position:relative;overflow:hidden;text-align:center;padding:26px 18px 20px;margin:0 0 14px;border-radius:20px;
+  background:linear-gradient(180deg,#1b2233 0%,#252d42 55%,#3a3a44 100%);color:#efe6d4;box-shadow:0 10px 30px rgba(20,24,36,.28)}
+.cover svg.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;opacity:.95;pointer-events:none}
+.cover .rain{position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:repeating-linear-gradient(105deg,rgba(255,255,255,.55) 0 1px,transparent 1px 14px);
+  background-size:200% 200%;animation:rain 1.2s linear infinite}
+@keyframes rain{to{background-position:-60px 120px}}
+@media (prefers-reduced-motion: reduce){.cover .rain{animation:none}}
+.cover .inner{position:relative}
+.cover .k{font:600 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.cover h1{font:700 31px/1.12 "Playfair Display",Literata,Georgia,serif;margin:10px 0 6px;color:#fff7e6}
+.cover .ru{color:#cfc4b0;font-size:15px}
+.cover .how{margin:18px auto 92px;max-width:440px;font-size:14px;color:#e8dfcd;line-height:1.55;text-align:left;
+  background:rgba(13,16,24,.55);border:1px solid rgba(217,180,106,.35);border-radius:14px;padding:11px 13px;backdrop-filter:blur(4px)}
+.cover .how span{color:#f0c27b!important;border-bottom-color:#f0c27b!important}
+h2{font:700 23px/1.25 "Playfair Display",Literata,Georgia,serif;margin:26px 0 2px;display:flex;align-items:center;gap:10px}
+h2:before{content:"🔍";font-size:18px}
+.h2ru{color:var(--muted);font-size:14px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px 18px 18px;box-shadow:0 4px 18px rgba(60,40,10,.06)}
+.cover + .book{margin-top:0}
+.book p{font:400 20px/1.7 Literata,Georgia,serif;margin:0 0 16px}
+.s{cursor:pointer;border-radius:5px;transition:background .15s}
+.s.sel{background:var(--accent-soft)}
+.s.reading{background:var(--hl);box-shadow:0 0 0 3px var(--hl)}
+.g{color:var(--word);border-bottom:1.5px dotted var(--word)}
+.lines .s{display:block;margin-bottom:12px}
+.lines .tr{display:block;font:400 15px/1.45 Inter,sans-serif;color:var(--muted);margin-top:3px}
+.tr{display:none}
+.lines .tr{display:block}
+.next{display:block;margin:22px auto 4px;font:600 15px Inter;padding:13px 22px;border-radius:14px;border:none;
+  background:var(--noir);color:var(--gold);cursor:pointer;box-shadow:0 4px 14px rgba(20,24,36,.25)}
+.end{text-align:center;font:700 19px "Playfair Display",serif;color:var(--muted);margin:24px 0 6px}
+.sheet{position:fixed;left:0;right:0;bottom:84px;z-index:6;display:none}
+.sheet.on{display:block}
+.sheet .in{max-width:660px;margin:0 10px 6px;background:var(--paper);border:1px solid var(--line);
+  border-radius:18px;padding:13px 15px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media(min-width:680px){.sheet .in{margin-left:auto;margin-right:auto}}
+.sheet .w{font:600 18px Literata,serif;color:var(--word)}
+.sheet .wt{font-size:16px;margin:2px 0 8px}
+.sheet .st{font-size:16px;line-height:1.45}
+.sheet .row{display:flex;gap:8px;margin-top:10px}
+.sheet .row button{flex:1;font:600 14px Inter;padding:10px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);cursor:pointer}
+.sheet .x{float:right;border:none;background:none;color:var(--muted);font-size:20px;cursor:pointer;margin:-4px -4px 0 6px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:rgba(28,33,48,.96);backdrop-filter:blur(8px);
+  border-top:1px solid #343c54;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.bar .in{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:11px 16px 16px}
+.play{width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;flex:0 0 auto;font-size:22px;color:#1c2130;
+  background:radial-gradient(circle at 35% 30%,#f3d699,#c9993f);box-shadow:0 0 0 4px rgba(217,180,106,.18),0 6px 16px rgba(0,0,0,.35)}
+.prog{flex:1;min-width:0}
+.prog .t{font-size:13px;color:#cfc6b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog .b{height:5px;background:#3a4258;border-radius:3px;margin-top:7px;overflow:hidden}
+.prog .b i{display:block;height:100%;background:linear-gradient(90deg,#c9993f,#f3d699);width:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9;display:none;align-items:flex-end}
+.modal.on{display:flex}
+.modal .in{background:var(--paper);width:100%;max-width:660px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 18px 28px;max-height:85vh;overflow:auto}
+.modal h3{margin:0 0 10px;font:700 19px "Playfair Display",serif}
+.fld{margin:14px 0}
+.fld label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.fld select,.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.fld select{font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin:12px 0}
+.chk input{accent-color:var(--accent);width:18px;height:18px}
+.note{font-size:13px;color:var(--muted);line-height:1.45}
+.done{width:100%;margin-top:10px;font:600 15px Inter;padding:13px;border-radius:14px;border:none;background:var(--noir);color:var(--gold);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="icon" id="libBtn" href="../" title="Библиотека" aria-label="Библиотека">📚</a>
+  <select id="chap" aria-label="Глава"></select>
+  <button class="icon" id="modeBtn" title="Перевод под строками">Аа</button>
+  <button class="icon" id="setBtn" title="Настройки">⚙️</button>
+</div>
+
+<div class="page">
+  <div class="cover" id="cover">
+    <div class="rain"></div>
+    <svg class="scene" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="70" cy="28" r="13" fill="#efe2bf" opacity=".85"/>
+      <polygon points="330,40 400,22 400,70" fill="#f3d699" opacity=".18"/>
+      <polygon points="318,100 322,44 336,44 340,100" fill="#ece6da"/><rect x="319" y="36" width="20" height="10" fill="#c94f3d"/><rect x="323" y="30" width="12" height="7" fill="#f3d699"/>
+      <rect x="300" y="100" width="100" height="6" fill="#2a3146"/>
+      <g opacity=".95"><rect x="30" y="78" width="24" height="26" fill="#3f7fb3"/><rect x="54" y="72" width="22" height="32" fill="#e2b54a"/><rect x="76" y="80" width="24" height="24" fill="#cf6b7a"/>
+      <rect x="100" y="74" width="22" height="30" fill="#5aa07a"/><rect x="122" y="82" width="26" height="22" fill="#8a6bb0"/><rect x="148" y="76" width="22" height="28" fill="#e08a4a"/></g>
+      <g fill="#f3cf7a"><rect x="38" y="86" width="6" height="7"/><rect x="62" y="80" width="6" height="7" opacity=".7"/><rect x="84" y="88" width="6" height="7"/><rect x="108" y="82" width="6" height="7" opacity=".6"/><rect x="156" y="84" width="6" height="7"/></g>
+      <path d="M0 104 H400 V130 H0Z" fill="#101827"/><path d="M0 112 Q50 108 100 112 T200 112 T300 112 T400 112" stroke="#3a4a66" stroke-width="1.5" fill="none" opacity=".7"/>
+      <path d="M210 104 l14 -10 l14 10z" fill="#0b0e16"/><rect x="222" y="86" width="2" height="12" fill="#0b0e16"/>
+    </svg>
+    <div class="inner">
+    <div class="k">A novel · Level B1</div>
+    <h1>The Bookshop on Harbour Lane</h1>
+    <div class="ru">Книжный магазин на Харбор-лейн</div>
+    <div class="how">👆 Нажмите на предложение — появится перевод.<br>
+      <span style="color:#f0c27b;border-bottom:1.5px dotted #f0c27b">Слова с точками</span> — нажмите, чтобы узнать перевод слова.<br>
+      ▶ внизу — книга читается вслух (женский и мужской голоса), текст подсвечивается.<br>
+      <b>Аа</b> вверху — перевод под каждой строкой.</div></div>
+  </div>
+  <div id="book" class="book"></div>
+</div>
+
+<div class="sheet" id="sheet"><div class="in">
+  <button class="x" id="sheetX" aria-label="Закрыть">✕</button>
+  <div id="wordBox"></div>
+  <div class="st" id="sheetTr"></div>
+  <div class="row">
+    <button id="sayEn">🔊 Послушать</button>
+    <button id="fromHere">▶ Читать отсюда</button>
+  </div>
+</div></div>
+
+<div class="bar"><div class="in">
+  <button class="play" id="play" aria-label="Читать вслух">▶</button>
+  <div class="prog"><div class="t" id="progT"></div><div class="b"><i id="progB"></i></div></div>
+</div></div>
+
+<div class="modal" id="modal"><div class="in">
+  <h3>Настройки чтения</h3>
+  <div class="fld"><label>Скорость: <span id="rateV"></span></label>
+    <input type="range" id="rate" min="0.7" max="1.3" step="0.05"></div>
+  <label class="chk"><input type="checkbox" id="withRu"> После каждого предложения читать перевод по-русски</label>
+  <div class="fld"><label>Размер текста</label>
+    <select id="size"><option value="17">Мелкий</option><option value="20">Средний</option><option value="23">Крупный</option></select></div>
+  <p class="note">📱 Установить как приложение: в Chrome нажмите ⋮ → «Установить приложение» (или «Добавить на главный экран»).</p>
+  <p class="note">Если звука нет — проверьте громкость и что телефон не на беззвучном.</p>
+  <button class="done" id="modalOk">Готово</button>
+</div></div>
+
+<script>
+const RAW = String.raw`
+# The Letter in the Book || Письмо в книге
+Maggie Doyle was forty-three years old, and in one month she had lost two things. || Мэгги Дойл было сорок три года, и за один месяц она потеряла две вещи.
+The first was her job. || Первой была её работа.
+For twenty years she had been an accountant at a big company on the quays in Dublin. || Двадцать лет она проработала бухгалтером в большой компании на набережной в Дублине.
+Then a bigger company bought it, and on a grey Monday morning a young man in a very expensive suit told her that her position "no longer existed." || Потом её купила компания покрупнее, и одним серым утром в понедельник молодой человек в очень дорогом костюме сообщил ей, что её должность «больше не существует».
+The second thing was harder to say, even to herself. || Вторую вещь было труднее произнести, даже про себя.
+In the spring, her mother had died. || Весной умерла её мама.
+
+Ann Doyle had lived for forty years in a small red-brick house in Drumcondra. || Энн Дойл сорок лет прожила в маленьком кирпичном доме в Драмкондре.
+Now the house was quiet and cold, and it was Maggie's job to empty it. || Теперь дом стоял тихий и холодный, и разобрать его должна была Мэгги.
+Every room was full of her mother: her coats, her teacups, her radio, her books. || Каждая комната была полна мамой: её пальто, её чашками, её радио, её книгами.
+Especially her books. || Особенно её книгами.
+There were books on the shelves, books under the bed and books in boxes in the hot press. || Книги стояли на полках, лежали под кроватью и в коробках в шкафу у бойлера.
+
+Maggie's daughter, Kate, phoned from London every evening. || Дочь Мэгги, Кейт, звонила из Лондона каждый вечер.
+"Mum, you don't have to do it all at once," she said. || «Мам, не обязательно делать всё сразу», — говорила она.
+"I know, love," Maggie answered. "But I have nothing else to do now." || «Я знаю, милая, — отвечала Мэгги. — Но мне теперь больше нечего делать».
+She tried to laugh, but it did not sound like a laugh. || Она попыталась рассмеяться, но это было не похоже на смех.
+
+On the third Saturday, the postman knocked on the door. || В третью субботу в дверь постучал почтальон.
+He had a small brown parcel for "Mrs Ann Doyle." || У него была маленькая коричневая посылка для «миссис Энн Дойл».
+"I'm sorry," said Maggie. "My mother passed away in April." || «Извините, — сказала Мэгги. — Моя мама умерла в апреле».
+The postman looked at the parcel and then at Maggie. || Почтальон посмотрел на посылку, потом на Мэгги.
+"I'm very sorry for your trouble," he said gently, and gave it to her anyway. || «Примите мои соболезнования», — мягко сказал он и всё равно отдал ей посылку.
+
+Maggie sat at the kitchen table and opened it. || Мэгги села за кухонный стол и открыла её.
+Inside, there was an old book of poems with a faded green cover. || Внутри была старая книга стихов в выцветшей зелёной обложке.
+There was also a short note, written by hand on a page from a notebook. || Там же лежала короткая записка, написанная от руки на листке из блокнота.
+"Dear Mrs Doyle, here is the book you asked about on the phone. || «Дорогая миссис Дойл, вот книга, о которой вы спрашивали по телефону.
+It was still on our shelf after all these years! || Она всё ещё стояла у нас на полке, спустя столько лет!
+I hope it brings back happy memories. Best wishes, Aoife, Fahy's Books, Harbour Lane, Inishcarra." || Надеюсь, она вернёт вам счастливые воспоминания. С наилучшими пожеланиями, Ифа, «Книги Фахи», Харбор-лейн, Инишкарра».
+
+Maggie read the note twice. || Мэгги перечитала записку дважды.
+Inishcarra? She had never heard of it. || Инишкарра? Она никогда о таком не слышала.
+Her mother had never mentioned it, not once in forty-three years. || Мама ни разу не упоминала это место, ни разу за сорок три года.
+And why would her mother phone a bookshop at the other end of the country for an old book of poems? || И зачем маме было звонить в книжный магазин на другом конце страны ради старой книги стихов?
+
+She opened the book carefully. || Она осторожно открыла книгу.
+On the first page, in blue ink, someone had written: "For Annie, summer 1979. Never forget the lighthouse." || На первой странице синими чернилами кто-то написал: «Для Энни, лето 1979. Никогда не забывай маяк».
+Annie. Nobody had ever called her mother Annie. || Энни. Никто и никогда не называл маму Энни.
+Her father had always called her Ann, and so had everyone else. || Отец всегда звал её Энн, и все остальные тоже.
+
+As Maggie turned the pages, something fell out onto the table. || Когда Мэгги листала страницы, что-то выпало на стол.
+It was an envelope, old and yellow, and it had never been opened. || Это был конверт, старый и пожелтевший, и его никогда не открывали.
+On the front were two words: "To Annie." || Спереди было написано два слова: «Для Энни».
+There was no stamp and no address. || Не было ни марки, ни адреса.
+
+Maggie held the envelope for a long time. || Мэгги долго держала конверт в руках.
+It was not her letter. It was her mother's. || Это было не её письмо. Это было мамино.
+But her mother was gone, and the letter had waited forty-five years. || Но мамы больше нет, а письмо ждало сорок пять лет.
+In the end, she opened it. || В конце концов она его открыла.
+
+"My dear Annie," it began. || «Моя дорогая Энни», — начиналось оно. || m
+"I cannot say this to your face, so I am writing it down. || «Я не могу сказать тебе это в лицо, поэтому записываю. || m
+Please don't go back to Dublin. Stay here, with me. || Пожалуйста, не возвращайся в Дублин. Останься здесь, со мной. || m
+If your answer is yes, meet me at the lighthouse on Sunday at sunset. || Если твой ответ «да», приходи к маяку в воскресенье на закате. || m
+If you don't come, I will understand. Seán." || Если не придёшь, я пойму. Шон». || m
+
+Maggie put the letter down. Her hands were shaking. || Мэгги положила письмо. Руки у неё дрожали.
+Who was Seán? || Кто такой Шон?
+Had her mother ever read this letter? || Читала ли мама когда-нибудь это письмо?
+And if she never read it, why had she spent her last weeks looking for this book? || А если не читала, то зачем потратила свои последние недели на поиски этой книги?
+
+That night Maggie could not sleep. || В ту ночь Мэгги не могла уснуть.
+At two o'clock in the morning, she opened her laptop and searched for Inishcarra. || В два часа ночи она открыла ноутбук и поискала Инишкарру.
+It was a small fishing town on the coast of West Cork, five hours from Dublin. || Это был маленький рыбацкий городок на побережье Западного Корка, в пяти часах от Дублина.
+There was a harbour, a church, three pubs and one bookshop. || Там была гавань, церковь, три паба и один книжный магазин.
+And at the end of the long pier, on a rock above the sea, there was a white lighthouse. || А в конце длинного пирса, на скале над морем, стоял белый маяк.
+
+# The Road West || Дорога на запад
+Kate did not like the plan at all. || Кейт этот план совсем не понравился.
+"Mum, you're going to drive five hours to a town you've never seen, because of a letter from a man called Seán?" || «Мам, ты поедешь за пять часов в город, который никогда не видела, из-за письма от какого-то Шона?»
+"When you say it like that, it sounds a bit mad," said Maggie. || «Если так сказать, звучит немного безумно», — ответила Мэгги.
+"It is a bit mad!" || «Это и есть немного безумно!»
+"Your gran kept a secret for forty-five years, love. I want to know what it was." || «Твоя бабушка хранила секрет сорок пять лет, милая. Я хочу узнать, какой».
+Kate was quiet for a moment. || Кейт немного помолчала.
+"Okay," she said at last. "But phone me every night. And don't fall in love with a fisherman." || «Ладно, — сказала она наконец. — Но звони мне каждый вечер. И не влюбись в рыбака».
+For the first time in weeks, Maggie laughed properly. || Впервые за несколько недель Мэгги рассмеялась по-настоящему.
+
+She left Dublin early on a Tuesday morning in October. || Она выехала из Дублина рано утром во вторник, в октябре.
+The motorway was grey and boring, but after Cork the roads became smaller and the country became greener. || Автострада была серой и скучной, но после Корка дороги стали уже, а местность — зеленее.
+There were stone walls, sheep in the fields and little white houses with smoke coming from the chimneys. || Вокруг тянулись каменные изгороди, в полях паслись овцы, из труб маленьких белых домиков шёл дым.
+Then the road went up a hill, and suddenly she could see the sea. || Потом дорога пошла в гору, и вдруг она увидела море.
+It was huge and silver, and it went all the way to the sky. || Оно было огромным и серебристым и тянулось до самого неба.
+Maggie stopped the car and simply looked at it. || Мэгги остановила машину и просто смотрела на него.
+She had not seen the sea like this for years. || Она много лет не видела моря таким.
+
+Inishcarra was at the bottom of the hill. || Инишкарра лежала у подножия холма.
+The houses around the harbour were painted in bright colours: blue, yellow, pink and green. || Дома вокруг гавани были выкрашены в яркие цвета: синий, жёлтый, розовый и зелёный.
+Fishing boats moved slowly on the water, and seagulls screamed above them. || По воде медленно двигались рыбацкие лодки, а над ними кричали чайки.
+At the end of the long stone pier stood the white lighthouse, exactly like in the photo on the internet. || В конце длинного каменного пирса стоял белый маяк — точно как на фотографии в интернете.
+
+Maggie had booked a room at a B&B called Sea View House. || Мэгги забронировала комнату в гостевом доме «Си Вью Хаус».
+The owner, Phil O'Leary, was a small round woman of about seventy with bright eyes and a very loud voice. || Хозяйка, Фил О'Лири, была маленькой круглой женщиной лет семидесяти с живыми глазами и очень громким голосом.
+"You're very welcome!" she said, and took Maggie's bag before Maggie could stop her. || «Добро пожаловать!» — сказала она и подхватила сумку Мэгги, прежде чем та успела её остановить.
+"Come in, come in. Did you have a good journey? Will you have a cup of tea? Of course you will." || «Заходите, заходите. Хорошо доехали? Чашечку чая? Конечно, будете».
+
+Five minutes later Maggie was sitting in a warm kitchen with tea, brown bread and a slice of apple tart. || Через пять минут Мэгги сидела на тёплой кухне с чаем, чёрным хлебом и куском яблочного пирога.
+Phil sat opposite her and asked questions, one after another. || Фил сидела напротив и задавала вопросы один за другим.
+Where was she from? Was she married? What did she do? How long was she staying? || Откуда она? Замужем ли? Чем занимается? Надолго ли приехала?
+Maggie answered politely, but she did not mention the letter. || Мэгги вежливо отвечала, но о письме не упомянула.
+"And what brings you to Inishcarra in October?" asked Phil. "We don't get many visitors after the summer." || «А что вас привело в Инишкарру в октябре? — спросила Фил. — После лета у нас мало гостей».
+"I just needed a break," said Maggie. "And I love bookshops. I heard there's a good one here." || «Мне просто нужен был отдых, — сказала Мэгги. — И я люблю книжные магазины. Слышала, здесь есть хороший».
+
+Phil laughed so loudly that the cups shook. || Фил так громко рассмеялась, что задрожали чашки.
+"Fahy's? Good? Well, it's old, I'll say that." || «"Фахи"? Хороший? Ну, старый, это точно».
+Then her face became more serious. || Потом её лицо стало серьёзнее.
+"Ah, I shouldn't laugh. Poor Aoife is doing her best. But it's not easy, these days, with everyone buying books on the internet." || «Ой, не стоило мне смеяться. Бедная Ифа старается изо всех сил. Но сейчас нелегко, когда все покупают книги в интернете».
+"Aoife?" said Maggie. That was the name in the note. || «Ифа?» — переспросила Мэгги. Это имя стояло в записке.
+"Bridget Fahy's niece. Bridget owned the shop for fifty years, but her eyes are bad now, and her hips are worse. || «Племянница Бриджет Фахи. Бриджет владела магазином пятьдесят лет, но теперь у неё плохо со зрением, а с бёдрами ещё хуже.
+So the young one runs it. Lovely girl. A bit of a dreamer, mind you." || Так что заправляет молодая. Чудесная девушка. Правда, немного мечтательница».
+
+That evening Maggie phoned Kate from her room. || Вечером Мэгги позвонила Кейт из своей комнаты.
+Through the window she could see the light of the lighthouse moving slowly over the dark water. || Из окна было видно, как свет маяка медленно скользит по тёмной воде.
+"So?" said Kate. "Any fishermen?" || «Ну что? — спросила Кейт. — Рыбаки есть?»
+"Only a landlady who wants to know everything about me." || «Только хозяйка, которая хочет знать обо мне всё».
+"Perfect. In two days the whole town will know why you're there." || «Отлично. Через два дня весь город будет знать, зачем ты приехала».
+Maggie looked at the moving light. || Мэгги смотрела на скользящий свет.
+"I don't know why I'm here myself," she said quietly. || «Я и сама не знаю, зачем я здесь», — тихо сказала она.
+
+# Fahy's Books || «Книги Фахи»
+Fahy's Books was a narrow blue building at the end of Harbour Lane, between a chemist and a fish shop. || «Книги Фахи» располагались в узком синем здании в конце Харбор-лейн, между аптекой и рыбным магазином.
+The paint on the door was old, and one of the letters in the sign had fallen off, so it said "FAH 'S BOOKS." || Краска на двери была старой, а одна буква на вывеске отвалилась, и получалось «ФАХ  КНИГИ».
+In the window there were some faded postcards, a sleeping dog and a pile of books about fishing. || В витрине лежали выцветшие открытки, спящая собака и стопка книг о рыбалке.
+When Maggie opened the door, a little bell rang above her head. || Когда Мэгги открыла дверь, над её головой звякнул колокольчик.
+
+Inside, it was like a cave made of books. || Внутри было как в пещере из книг.
+There were books on every shelf, books on the floor, books on the chairs and books on the stairs. || Книги стояли на каждой полке, лежали на полу, на стульях и на лестнице.
+It smelled of old paper, wet coats and coffee. || Пахло старой бумагой, мокрыми пальто и кофе.
+Maggie, who had spent her life with numbers, thought it was the most beautiful mess she had ever seen. || Мэгги, которая всю жизнь провела с цифрами, подумала, что это самый прекрасный беспорядок, какой она когда-либо видела.
+
+"Hello? Sorry! One second!" || «Здравствуйте! Извините! Секундочку!»
+A young woman came down the stairs, carrying a box that was much too big for her. || По лестнице спускалась молодая женщина с коробкой, слишком большой для неё.
+She had long red hair, a green jumper with holes in the sleeves and ink on her fingers. || У неё были длинные рыжие волосы, зелёный свитер с дырками на рукавах и чернила на пальцах.
+She put the box down, almost dropped it, and smiled. || Она поставила коробку, чуть её не уронив, и улыбнулась.
+"Welcome to Fahy's. I'm Aoife. Are you looking for anything in particular, or just looking?" || «Добро пожаловать к Фахи. Я Ифа. Вы ищете что-то конкретное или просто смотрите?»
+
+Maggie took the green book of poems out of her bag. || Мэгги достала из сумки зелёную книгу стихов.
+"Actually, I think you sent this to my mother. Ann Doyle, in Dublin." || «Вообще-то, кажется, вы отправили это моей маме. Энн Дойл, в Дублин».
+Aoife's face lit up. || Лицо Ифы просияло.
+"Oh! The lady on the phone! She was so nice. She talked to me for nearly an hour." || «Ой! Та женщина по телефону! Она была такая милая. Мы говорили почти час».
+Then she saw Maggie's face, and her smile disappeared. || Потом она увидела лицо Мэгги, и улыбка исчезла.
+"Is she... is everything all right?" || «Она... всё в порядке?»
+"She died in April," said Maggie. "The book arrived after." || «Она умерла в апреле, — сказала Мэгги. — Книга пришла уже после».
+"Oh no. I'm so sorry." Aoife really looked as if she might cry. || «О нет. Мне так жаль». Казалось, Ифа вот-вот заплачет.
+
+"What did she talk to you about?" asked Maggie. || «О чём она с вами говорила?» — спросила Мэгги.
+Aoife thought for a moment. || Ифа задумалась.
+"She asked if we still had an old book of poems in the back room. She said she had left it here a long time ago. || «Она спросила, есть ли у нас ещё старая книга стихов в задней комнате. Сказала, что оставила её здесь давным-давно.
+I didn't think it was possible, but I looked, and there it was, on the top shelf behind the Christmas cards. || Я думала, это невозможно, но поискала — и вот она, на верхней полке за рождественскими открытками.
+She asked about the town, too. About the harbour, and the lighthouse, and if the café on the corner was still open. || Она расспрашивала и о городе. О гавани, о маяке, работает ли ещё кафе на углу.
+I told her it closed in 1995." || Я сказала, что оно закрылось в 1995-м».
+Aoife smiled sadly. "She sounded like someone who had been happy here." || Ифа грустно улыбнулась. «Она говорила как человек, который был здесь счастлив».
+
+At that moment a door opened at the back of the shop. || В этот момент в глубине магазина открылась дверь.
+An old woman stood there, leaning on a stick. || Там стояла пожилая женщина, опираясь на палку.
+She was tall and thin, with white hair in a tight bun, and her eyes were sharp behind thick glasses. || Она была высокой и худой, с белыми волосами, собранными в тугой пучок, и острым взглядом за толстыми очками.
+"Who's this, Aoife?" || «Кто это, Ифа?»
+"Auntie Bridget, this is Maggie. Her mother was the lady from Dublin who wanted the poetry book." || «Тётя Бриджет, это Мэгги. Её мама — та женщина из Дублина, которой была нужна книга стихов».
+
+Maggie held out the book and the yellow envelope. || Мэгги протянула книгу и пожелтевший конверт.
+"I found this letter inside it. It's from someone called Seán. I think it was written here, in 1979. || «Я нашла в ней это письмо. Оно от какого-то Шона. Думаю, его написали здесь, в 1979-м.
+My mother's name was Ann, but in the book someone calls her Annie. Did you know her?" || Маму звали Энн, но в книге кто-то называет её Энни. Вы её знали?»
+
+For a second, something changed in the old woman's face. || На секунду что-то изменилось в лице пожилой женщины.
+Then it was gone, closed like a door. || Потом это исчезло, захлопнулось, как дверь.
+"I meet a lot of people," said Bridget. "It was a long time ago. I don't remember." || «Я встречаю много людей, — сказала Бриджет. — Это было давно. Я не помню».
+"But the letter is signed Seán, and—" || «Но письмо подписано "Шон", и...»
+"There are a hundred Seáns in West Cork." || «В Западном Корке сотня Шонов».
+Bridget turned around. "Aoife, the kettle. And the post from the bank is on the table. You haven't opened it again." || Бриджет развернулась. «Ифа, чайник. И письмо из банка на столе. Ты опять его не открыла».
+The door at the back closed behind her. || Дверь в глубине закрылась за ней.
+
+Aoife looked embarrassed. || Ифе стало неловко.
+"Sorry. She's not usually... well, actually, she is usually like that." || «Извините. Обычно она не... хотя нет, обычно она именно такая».
+Maggie put the letter back in her bag. || Мэгги убрала письмо обратно в сумку.
+She had worked with people and numbers for thirty years, and she knew when someone was lying. || Она тридцать лет работала с людьми и цифрами и понимала, когда человек врёт.
+Bridget Fahy remembered. || Бриджет Фахи помнила.
+She remembered very well. || Помнила очень хорошо.
+
+# The Thursday Ladies || Четверговые дамы
+For the next two days Maggie walked. || Следующие два дня Мэгги гуляла.
+She walked along the harbour and up the hills and down to the little beaches between the rocks. || Она ходила вдоль гавани, поднималась на холмы и спускалась к маленьким пляжам между скалами.
+The wind was cold and the rain came and went, but she did not mind. || Ветер был холодный, дождь то начинался, то прекращался, но её это не смущало.
+In Dublin she had always been in a hurry. Here, nobody seemed to be in a hurry at all. || В Дублине она вечно спешила. Здесь же, казалось, никто никуда не торопился.
+
+Every day she went past Fahy's Books, and every day she went in. || Каждый день она проходила мимо «Книг Фахи» и каждый день заходила.
+She bought a novel, then a map of West Cork, then a book about birds she did not need. || Она купила роман, потом карту Западного Корка, потом книгу о птицах, которая ей была не нужна.
+Aoife was always happy to see her. || Ифа всегда была ей рада.
+Bridget was never there, or she stayed in the back room with the door closed. || Бриджет либо не было, либо она сидела в задней комнате за закрытой дверью.
+
+On Thursday afternoon Aoife asked her a question. || В четверг днём Ифа задала ей вопрос.
+"Are you doing anything this evening? It's book club night. || «Вы чем-нибудь заняты вечером? Сегодня вечер книжного клуба.
+There are only five of us, and we don't always talk about the book, to be honest. || Нас всего пятеро, и, честно говоря, мы не всегда говорим о книге.
+But there's wine. And Nuala makes the best scones in Cork." || Но есть вино. А Нуала печёт лучшие булочки-сконы в Корке».
+"I haven't read the book," said Maggie. || «Я не читала книгу», — сказала Мэгги.
+"Nobody ever has," said Aoife. || «Её никто никогда не читает», — сказала Ифа.
+
+At seven o'clock the shop was warm and full of voices. || В семь часов в магазине было тепло и шумно.
+Aoife had moved some boxes and put six chairs around a small table near the fire. || Ифа сдвинула какие-то коробки и поставила шесть стульев вокруг столика у камина.
+The dog, whose name was Captain, lay on the rug and pretended to sleep while he watched the scones. || Пёс по кличке Капитан лежал на коврике и делал вид, что спит, а сам следил за булочками.
+
+Maggie already knew Phil, of course. || Фил Мэгги, конечно, уже знала.
+"I told you she'd come!" said Phil to everyone, as if Maggie was her own idea. || «Я же говорила, что она придёт!» — объявила Фил всем, будто Мэгги была её идеей.
+Nuala was a retired nurse with grey curls and a warm laugh. || Нуала была медсестрой на пенсии, с седыми кудряшками и тёплым смехом.
+Gráinne was a farmer, about fifty, with strong hands and very few words. || Грайне была фермершей лет пятидесяти, с сильными руками и немногословная.
+And then there was Sister Josephine, a tiny nun of eighty-five who drank more wine than anyone. || А ещё была сестра Жозефина, крошечная монахиня восьмидесяти пяти лет, которая пила больше вина, чем все остальные.
+"We call ourselves the Thursday Ladies," said Nuala. "Because we meet on Thursdays. We're not very creative." || «Мы зовём себя Четверговыми дамами, — сказала Нуала. — Потому что встречаемся по четвергам. Фантазия у нас так себе».
+
+They talked about the book for about five minutes. || О книге они говорили минут пять.
+Then they talked about Gráinne's cows, Nuala's grandchildren, the new priest, the price of petrol and who was going out with who. || Потом обсудили коров Грайне, внуков Нуалы, нового священника, цены на бензин и кто с кем встречается.
+Sister Josephine told a story about a bishop that made Phil laugh so much she had to hold her stomach. || Сестра Жозефина рассказала историю про епископа, от которой Фил так хохотала, что держалась за живот.
+Maggie could not remember the last time she had enjoyed an evening so much. || Мэгги не могла вспомнить, когда в последний раз так наслаждалась вечером.
+The craic, as Phil said, was mighty. || Веселье, как сказала Фил, было что надо.
+
+Later, when the others were putting on their coats, Maggie found Aoife alone in the kitchen at the back. || Позже, когда остальные надевали пальто, Мэгги нашла Ифу одну на кухне в глубине.
+She was holding an open letter, and her face was white. || Она держала раскрытое письмо, и лицо у неё было бледное.
+"Aoife? Are you all right?" || «Ифа? Ты в порядке?»
+Aoife tried to smile. "It's from the bank. I've been afraid to open it for a week." || Ифа попыталась улыбнуться. «Это из банка. Я неделю боялась его открыть».
+She gave it to Maggie. || Она протянула его Мэгги.
+
+Maggie read it quickly, the way she had read a thousand letters like it. || Мэгги быстро прочла его, как читала тысячу подобных писем.
+The shop owed the bank eighteen thousand euro. || Магазин был должен банку восемнадцать тысяч евро.
+If the money was not paid by the thirty-first of December, the bank would take the building. || Если деньги не будут выплачены до тридцать первого декабря, банк заберёт здание.
+"Does Bridget know?" asked Maggie. || «Бриджет знает?» — спросила Мэгги.
+"She knows it's bad. She doesn't know it's this bad." || «Она знает, что всё плохо. Не знает, что настолько».
+Aoife sat down on a box of books. || Ифа села на коробку с книгами.
+"This shop is her whole life. Her father opened it in 1952. If it closes, I think it will kill her." || «Этот магазин — вся её жизнь. Её отец открыл его в 1952-м. Если он закроется, думаю, это её убьёт».
+
+In the front of the shop the bell rang as the Thursday Ladies went out into the rain, still laughing. || В передней части магазина звякнул колокольчик — Четверговые дамы, всё ещё смеясь, выходили под дождь.
+Maggie looked at the letter again, and then at the shelves full of books, and then at Aoife. || Мэгги снова посмотрела на письмо, потом на полки с книгами, потом на Ифу.
+"Aoife," she said slowly, "would you let me look at your accounts?" || «Ифа, — медленно сказала она, — ты позволишь мне посмотреть ваши счета?»
+
+# Numbers || Цифры
+The accounts of Fahy's Books were not in a computer. || Бухгалтерия «Книг Фахи» хранилась не в компьютере.
+They were in eleven shoe boxes, two biscuit tins and a plastic bag under the stairs. || Она лежала в одиннадцати обувных коробках, двух жестянках из-под печенья и полиэтиленовом пакете под лестницей.
+"I know," said Aoife, when she saw Maggie's face. "I know." || «Я знаю, — сказала Ифа, увидев лицо Мэгги. — Я знаю».
+"It's fine," said Maggie, and she was surprised to find that she meant it. || «Всё нормально», — сказала Мэгги и с удивлением поняла, что говорит искренне.
+For the first time since she had lost her job, she felt useful. || Впервые с тех пор, как она потеряла работу, она почувствовала себя нужной.
+
+She spent the whole of Friday and Saturday at the kitchen table in the back of the shop. || Всю пятницу и субботу она провела за кухонным столом в глубине магазина.
+She sorted receipts, bills and bank statements into neat piles. || Она разложила чеки, счета и банковские выписки по аккуратным стопкам.
+She made a spreadsheet on her laptop. She drank too much coffee. || Она сделала таблицу на ноутбуке. Выпила слишком много кофе.
+Captain lay under the table and put his head on her foot. || Капитан лежал под столом и положил голову ей на ногу.
+Now and then Aoife brought her a sandwich and looked at the screen nervously, as if it was a doctor with bad news. || Время от времени Ифа приносила ей бутерброд и нервно поглядывала на экран, будто это врач с плохими новостями.
+
+On Saturday evening Maggie turned the laptop around. || В субботу вечером Мэгги развернула ноутбук.
+"Right," she said. "Do you want the bad news or the good news first?" || «Итак, — сказала она. — Сначала плохие новости или хорошие?»
+"Is there good news?" || «А хорошие есть?»
+"There is. But first the bad news." || «Есть. Но сначала плохие».
+
+The bad news was very simple. || Плохие новости были очень простыми.
+The shop sold books, but not enough books. || Магазин продавал книги, но недостаточно.
+In winter, sometimes nobody came in for a whole day. || Зимой бывало, что целый день никто не заходил.
+The roof had been repaired twice, and the heating cost a fortune. || Крышу чинили дважды, а отопление стоило целое состояние.
+Aoife paid herself almost nothing, and still every month there was less money than the month before. || Ифа платила себе почти ничего, и всё равно каждый месяц денег было меньше, чем в предыдущий.
+
+"And the good news?" asked Aoife in a small voice. || «А хорошие?» — тихо спросила Ифа.
+Maggie smiled. "The good news is that you're losing money in all the obvious ways. || Мэгги улыбнулась. «Хорошие новости в том, что вы теряете деньги самыми очевидными способами.
+And obvious problems have obvious answers." || А у очевидных проблем есть очевидные решения».
+She pointed at the screen. || Она показала на экран.
+"Look. In July and August you sell three times more than in the rest of the year. Tourists love this place. || «Смотри. В июле и августе вы продаёте в три раза больше, чем за весь остальной год. Туристы обожают это место.
+But you have no website. You don't sell online. You have no coffee, even though half the town walks past your door every morning to buy coffee at the petrol station. || Но у вас нет сайта. Вы не продаёте онлайн. У вас нет кофе, хотя полгорода каждое утро проходит мимо вашей двери за кофе на заправку.
+And you have something nobody else has." || И у вас есть то, чего нет ни у кого».
+"What?" || «Что?»
+"You have three thousand second-hand books in the back room that nobody has ever counted. || «У вас три тысячи подержанных книг в задней комнате, которые никто никогда не считал.
+Some of them are probably worth real money." || Некоторые из них наверняка стоят настоящих денег».
+
+Aoife stared at the screen. || Ифа уставилась на экран.
+"Eighteen thousand euro by Christmas," she said. "That's ten weeks." || «Восемнадцать тысяч евро к Рождеству, — сказала она. — Это десять недель».
+"I know. It won't be easy. But it's not impossible." || «Знаю. Будет непросто. Но это не невозможно».
+For a moment Aoife said nothing. Then she threw her arms around Maggie. || Мгновение Ифа молчала. Потом бросилась обнимать Мэгги.
+"Thank you. I don't even know you, and you're doing all this." || «Спасибо. Я вас даже не знаю, а вы всё это делаете».
+
+A voice came from the doorway. || Из дверного проёма раздался голос.
+"Yes. That's what I was wondering too." || «Да. Мне тоже интересно».
+Bridget stood there, leaning on her stick. || Там стояла Бриджет, опираясь на палку.
+Nobody knew how long she had been listening. || Никто не знал, как долго она слушала.
+"A woman from Dublin arrives with a letter, and a week later she knows everything about my money. || «Женщина из Дублина приезжает с письмом, а через неделю знает всё о моих деньгах.
+What do you want here, Mrs Doyle?" || Что вам здесь нужно, миссис Дойл?»
+
+Maggie stood up. She was not afraid of difficult people. She had worked for some of the worst. || Мэгги встала. Она не боялась трудных людей. Она работала на кое-кого из худших.
+"I want two things, Miss Fahy," she said calmly. || «Мне нужно две вещи, мисс Фахи», — спокойно сказала она.
+"I want to know who my mother was in the summer of 1979. || «Я хочу знать, кем была моя мама летом 1979-го.
+And I'd like to help Aoife save this shop, because I think it's worth saving." || И я хотела бы помочь Ифе спасти этот магазин, потому что, по-моему, его стоит спасать».
+
+The two women looked at each other for a long time. || Две женщины долго смотрели друг на друга.
+Then Bridget turned to her niece. || Потом Бриджет повернулась к племяннице.
+"We don't need help from Dublin," she said. "We've managed for seventy years." || «Нам не нужна помощь из Дублина, — сказала она. — Мы семьдесят лет справлялись».
+She left the room, and the sound of her stick on the wooden floor slowly went away. || Она вышла из комнаты, и стук её палки по деревянному полу медленно затих.
+Aoife looked at the spreadsheet, then at the door. || Ифа посмотрела на таблицу, потом на дверь.
+"We do need help," she whispered. "We need it very badly." || «Нам нужна помощь, — прошептала она. — Очень нужна».
+
+# The Lighthouse || Маяк
+On Sunday morning the sky was clear for the first time since Maggie had arrived. || В воскресенье утром небо впервые с приезда Мэгги было ясным.
+The sea was bright blue, and the colourful houses looked as if someone had just painted them. || Море было ярко-синим, а цветные дома выглядели так, будто их только что покрасили.
+After breakfast she decided to walk to the lighthouse. || После завтрака она решила дойти до маяка.
+"Never forget the lighthouse," her mother's book had said. || «Никогда не забывай маяк», — было написано в маминой книге.
+She wanted to see it with her own eyes. || Ей хотелось увидеть его своими глазами.
+
+The pier was longer than it looked. || Пирс оказался длиннее, чем казался.
+Old fishermen were sitting on boxes, mending their nets and talking in low voices. || Старые рыбаки сидели на ящиках, чинили сети и тихо переговаривались.
+They nodded to Maggie as she passed. One of them said, "Grand day, thanks be to God." || Они кивали Мэгги, когда она проходила мимо. Один сказал: «Славный денёк, слава Богу». || m
+"It is," said Maggie, and she felt almost like a local. || «И правда», — ответила Мэгги и почувствовала себя почти местной.
+
+The lighthouse stood on a rock at the very end of the pier. || Маяк стоял на скале в самом конце пирса.
+Close up, it was bigger than she had expected, and its white paint was cracked by the salt and the wind. || Вблизи он оказался больше, чем она ожидала, а его белая краска потрескалась от соли и ветра.
+The door was locked, and there was a sign: "Inishcarra Lighthouse, 1854. Automatic since 1981." || Дверь была заперта, на ней висела табличка: «Маяк Инишкарры, 1854. Автоматический с 1981 года».
+Maggie sat down on a stone bench and looked at the sea. || Мэгги села на каменную скамью и стала смотреть на море.
+She tried to imagine her mother here, young, twenty-two years old, waiting for someone at sunset. || Она пыталась представить здесь маму — молодую, двадцатидвухлетнюю, ждущую кого-то на закате.
+Or not waiting. That was the question. || Или не ждущую. В этом и был вопрос.
+
+A black-and-white dog ran up to her and put its wet nose in her hand. || К ней подбежала чёрно-белая собака и ткнулась мокрым носом в ладонь.
+"Bran! Come here! Sorry, he thinks everyone is his friend." || «Бран! Ко мне! Извините, он думает, что все — его друзья». || m
+A tall man in a blue raincoat was walking towards her. || К ней шёл высокий мужчина в синем дождевике.
+He was about her age, with grey hair and a kind, tired face. || Он был примерно её возраста, с седыми волосами и добрым, усталым лицом.
+"Not at all," said Maggie. "He's lovely." || «Ничего страшного, — сказала Мэгги. — Он чудесный».
+"He's an eejit," said the man, but he smiled as he said it. "I'm Tom. Tom Hennessy." || «Он дурачок», — сказал мужчина, но с улыбкой. — «Я Том. Том Хеннесси». || m
+
+Tom was the headmaster of the small school in Inishcarra. || Том был директором маленькой школы в Инишкарре.
+His wife had died three years before, and every Sunday he walked to the lighthouse with Bran. || Его жена умерла три года назад, и каждое воскресенье он гулял к маяку с Браном.
+"It's the only place where the phone doesn't work," he said. "So nobody can ask me about school dinners." || «Это единственное место, где не ловит телефон, — сказал он. — Так что никто не спросит меня про школьные обеды». || m
+Maggie laughed. It was easy to talk to him. || Мэгги рассмеялась. С ним было легко говорить.
+Soon she found herself telling him about her mother, the book, and even the letter. || Вскоре она поймала себя на том, что рассказывает ему о маме, о книге и даже о письме.
+
+Tom listened without saying a word. || Том слушал, не произнося ни слова.
+When she finished, he looked up at the lighthouse for a long moment. || Когда она закончила, он долго смотрел на маяк.
+"Did you know that the Fahys were the lighthouse keepers?" he said. || «Вы знали, что Фахи были смотрителями маяка?» — спросил он. || m
+"Bridget's grandfather, and then her father. Before it became automatic. || «Дед Бриджет, а потом её отец. До того, как его сделали автоматическим. || m
+The family lived in the little house over there, the one with the green door." || Семья жила вон в том домике, с зелёной дверью». || m
+He pointed to a small cottage on the hill above the pier. || Он показал на маленький домик на холме над пирсом.
+
+"And Bridget had a brother," Tom went on slowly. || «И у Бриджет был брат», — медленно продолжил Том. || m
+"I don't know much about him. He left before I was born. || «Я мало что о нём знаю. Он уехал ещё до моего рождения. || m
+My father used to say he went to America and never came back. || Отец говорил, что он уехал в Америку и не вернулся. || m
+But I remember his name, because my father always said it was a shame. A good man, he said. A great man for books." || Но имя я помню, потому что отец всегда говорил, что это обидно. Хороший человек, говорил он. Большой любитель книг». || m
+Maggie's heart was beating fast. || Сердце у Мэгги забилось быстрее.
+"What was his name?" || «Как его звали?»
+Tom looked at her. "Seán," he said. "Seán Fahy." || Том посмотрел на неё. «Шон, — сказал он. — Шон Фахи». || m
+
+The wind came in from the sea, cold and full of salt. || С моря подул ветер, холодный и солёный.
+Maggie looked at the little cottage with the green door and imagined a young man writing a letter by candlelight. || Мэгги посмотрела на домик с зелёной дверью и представила молодого человека, пишущего письмо при свече.
+"Meet me at the lighthouse on Sunday at sunset." || «Приходи к маяку в воскресенье на закате». || m
+Today was Sunday. || Сегодня было воскресенье.
+"Would you like to walk back with us?" Tom asked gently. || «Хотите пойти обратно с нами?» — мягко спросил Том. || m
+"Yes," said Maggie. "I think I would." || «Да, — сказала Мэгги. — Пожалуй, хочу».
+
+# The Photograph || Фотография
+On Monday Maggie told Aoife everything. || В понедельник Мэгги рассказала Ифе всё.
+She showed her the green book and the letter, and told her about Seán Fahy, the lighthouse keeper's son. || Она показала ей зелёную книгу и письмо и рассказала о Шоне Фахи, сыне смотрителя маяка.
+Aoife read the letter three times. When she looked up, her eyes were wet. || Ифа прочитала письмо три раза. Когда она подняла глаза, они были влажными.
+"Uncle Seán," she said. "I never met him. Auntie Bridget never talks about him. Never. || «Дядя Шон, — сказала она. — Я его никогда не видела. Тётя Бриджет никогда о нём не говорит. Никогда.
+When I was a child, I asked my dad once, and he told me not to ask again." || Когда я была маленькой, я однажды спросила папу, и он велел больше не спрашивать».
+"Why?" || «Почему?»
+"I don't know. Something happened between them. Something bad." || «Не знаю. Что-то между ними случилось. Что-то плохое».
+
+Aoife stood up suddenly. || Ифа вдруг встала.
+"Wait. There's a box upstairs. Old photos, old papers. Auntie Bridget keeps saying she'll throw it out, but she never does." || «Подождите. Наверху есть коробка. Старые фотографии, старые бумаги. Тётя Бриджет всё грозится её выбросить, но так и не выбрасывает».
+"Should we?" said Maggie. "It's her box." || «А нам можно? — спросила Мэгги. — Это её коробка».
+"She's at the doctor's in Skibbereen until three," said Aoife. "And it's my family too." || «Она у врача в Скибберине до трёх, — сказала Ифа. — И это тоже моя семья».
+
+The room at the top of the stairs was full of dust and broken furniture. || Комната наверху лестницы была полна пыли и сломанной мебели.
+Under the window, behind an old sewing machine, there was a big cardboard box. || Под окном, за старой швейной машинкой, стояла большая картонная коробка.
+Inside were hundreds of photographs, some in albums and some loose, all mixed together. || Внутри лежали сотни фотографий — какие-то в альбомах, какие-то россыпью, всё вперемешку.
+There were weddings, first communions, boats, babies, dogs and Christmas dinners. || Свадьбы, первые причастия, лодки, младенцы, собаки и рождественские ужины.
+"This could take all day," said Aoife. || «Это может занять весь день», — сказала Ифа.
+It took twenty minutes. || Это заняло двадцать минут.
+
+The photo was in a small blue album with "Summer 1979" written on the cover. || Фотография была в маленьком синем альбоме с надписью «Лето 1979» на обложке.
+It showed the front of the bookshop on a sunny day, when the paint was still new and all the letters were still on the sign. || На ней был фасад книжного магазина в солнечный день — тогда краска была ещё свежей, а все буквы на вывеске были на месте.
+Four young people stood in front of the door, laughing. || Перед дверью стояли четверо молодых людей и смеялись.
+On the left was a tall girl with dark hair and serious glasses — Bridget, there was no doubt about it. || Слева — высокая девушка с тёмными волосами и в строгих очках: Бриджет, без сомнения.
+Next to her was a boy with a guitar, and a girl with short fair hair holding an ice cream. || Рядом — парень с гитарой и девушка с короткими светлыми волосами, держащая мороженое.
+And on the right, with his arm around the fair-haired girl, was a young man with a big smile and a book in his pocket. || А справа, обнимая светловолосую девушку, стоял молодой человек с широкой улыбкой и книгой в кармане.
+
+Maggie could not breathe. || Мэгги не могла дышать.
+The fair-haired girl was her mother. || Светловолосая девушка была её мамой.
+She was younger than Kate was now, and she was laughing in a way that Maggie had never, ever seen her laugh. || Она была моложе, чем Кейт сейчас, и смеялась так, как Мэгги никогда-никогда не видела, чтобы она смеялась.
+Her head was back and her eyes were closed, and she looked completely, perfectly happy. || Голова запрокинута, глаза закрыты — она выглядела совершенно, абсолютно счастливой.
+
+Aoife turned the photo over. || Ифа перевернула фотографию.
+On the back, someone had written the names in pencil: "Bridget, Mick, Annie, Seán. July 1979." || На обороте кто-то написал карандашом имена: «Бриджет, Мик, Энни, Шон. Июль 1979».
+"Mick was my dad," Aoife whispered. "He died when I was nineteen." || «Мик — это мой папа, — прошептала Ифа. — Он умер, когда мне было девятнадцать».
+She touched the young man with the book in his pocket. "So that's Seán." || Она коснулась молодого человека с книгой в кармане. «Значит, это Шон».
+
+There were more photos of that summer. || Были и другие фотографии того лета.
+Annie behind the counter of the shop, with a pencil behind her ear. || Энни за прилавком магазина, с карандашом за ухом.
+Annie and Seán on the rocks below the lighthouse, sharing a bag of chips. || Энни и Шон на скалах под маяком, делят пакетик картошки фри.
+Annie asleep in a deckchair with a book on her face. || Энни спит в шезлонге с книгой на лице.
+And then, at the end of August, the photos stopped. || А потом, в конце августа, фотографии закончились.
+The rest of the album was empty. || Остаток альбома был пуст.
+
+"She worked here," said Maggie slowly. "My mother worked in this shop. || «Она работала здесь, — медленно сказала Мэгги. — Моя мама работала в этом магазине.
+For a whole summer, and she never told anyone. Not my father, not me. || Целое лето, и никому не сказала. Ни папе, ни мне.
+How is that possible?" || Как такое возможно?»
+
+Downstairs, the little bell rang. || Внизу звякнул колокольчик.
+Then they heard the sound of a stick on the wooden floor. || Потом они услышали стук палки по деревянному полу.
+"Aoife? The doctor was early. Where are you?" || «Ифа? Врач принял раньше. Где ты?»
+Aoife looked at Maggie in horror. || Ифа в ужасе посмотрела на Мэгги.
+Maggie put the photo of the four young people in her pocket, and closed the blue album. || Мэгги положила фотографию четверых молодых людей в карман и закрыла синий альбом.
+She did not feel guilty. Not yet. || Она не чувствовала себя виноватой. Пока нет.
+That photo belonged to her mother as much as to anyone. || Эта фотография принадлежала её маме не меньше, чем кому-либо.
+
+# Annie's Summer || Лето Энни
+That evening Maggie showed the photo to Phil. || В тот вечер Мэгги показала фотографию Фил.
+If anyone in Inishcarra knew the story, she thought, it would be the woman who knew everything about everybody. || Если кто-то в Инишкарре и знал эту историю, подумала она, то именно женщина, которая знала всё обо всех.
+Phil put on her glasses and looked at it for a long time. || Фил надела очки и долго разглядывала фотографию.
+Then she put her hand on her heart. || Потом приложила руку к сердцу.
+"Annie Byrne," she said softly. "Well, would you look at that. The Dublin girl." || «Энни Бёрн, — тихо сказала она. — Ну надо же. Девушка из Дублина».
+
+"Byrne was my mother's name before she married," said Maggie. "You knew her?" || «Бёрн — мамина девичья фамилия, — сказала Мэгги. — Вы её знали?»
+"Everyone knew her, love. That summer she was the most famous person in Inishcarra." || «Все её знали, милая. В то лето она была самым знаменитым человеком в Инишкарре».
+Phil put the kettle on. This was clearly going to be a long story. || Фил поставила чайник. Явно намечалась долгая история.
+
+"She came in June, I think. She was a student at the university in Dublin, and her aunt knew old Mr Fahy. || «Она приехала в июне, кажется. Она училась в университете в Дублине, а её тётя знала старого мистера Фахи.
+He needed help in the shop for the summer, because he was sick, the poor man. His heart. || Ему нужна была помощь в магазине на лето, потому что он болел, бедняга. Сердце.
+So Annie came to stay with them in the cottage by the lighthouse. || Вот Энни и приехала, жила у них в домике у маяка.
+Oh, she was great fun. She sang all the time. She sang in the shop, she sang in the pub, she sang on the pier. || Ох, с ней было весело. Она всё время пела. Пела в магазине, пела в пабе, пела на пирсе.
+The old fishermen used to stop work to listen to her." || Старые рыбаки бросали работу, чтобы её послушать».
+
+Maggie sat very still. || Мэгги сидела неподвижно.
+Her mother had sung in church, sometimes, very quietly. || Мама иногда пела в церкви, совсем тихо.
+She had never sung in a pub in her life. || В пабе она не пела ни разу в жизни.
+"And Seán?" Maggie asked. || «А Шон?» — спросила Мэгги.
+
+Phil smiled. "Seán Fahy was the best-looking boy in West Cork, and the cleverest. || Фил улыбнулась. «Шон Фахи был самым красивым парнем в Западном Корке и самым умным.
+He had read every book in that shop, and he could fix any engine in the harbour. || Он перечитал все книги в том магазине и мог починить любой мотор в гавани.
+Half the girls in the town were in love with him. I was one of them, God forgive me." || Половина девушек в городе была в него влюблена. И я в том числе, прости Господи».
+She laughed. "But from the day Annie arrived, he never looked at anyone else. || Она рассмеялась. «Но с того дня, как приехала Энни, он больше ни на кого не смотрел.
+They were together every evening that summer. Walking on the beach, sitting by the lighthouse, reading poems to each other. || Всё то лето они каждый вечер были вместе. Гуляли по пляжу, сидели у маяка, читали друг другу стихи.
+We all thought they would get married. Everybody did." || Мы все думали, что они поженятся. Все так думали».
+
+"So what happened?" || «Так что же случилось?»
+Phil's smile went away. || Улыбка Фил погасла.
+"That's the strange thing. Nobody really knows. || «Вот это и странно. Никто толком не знает.
+At the end of August, Annie went back to Dublin. Suddenly, early in the morning, on the first bus. || В конце августа Энни уехала в Дублин. Внезапно, рано утром, первым автобусом.
+She didn't say goodbye to anyone. Not even to me, and we had become good friends. || Ни с кем не попрощалась. Даже со мной, а мы ведь подружились.
+And Seán... Seán was never the same after that." || А Шон... Шон после этого уже не был прежним».
+
+Phil looked out of the window at the dark harbour. || Фил посмотрела в окно на тёмную гавань.
+"Old Mr Fahy died that winter. Seán stayed and ran the shop with Bridget for a few months. || «Старый мистер Фахи умер той зимой. Шон остался и несколько месяцев вёл магазин вместе с Бриджет.
+Then one day in the spring, he had a terrible row with her. You could hear them shouting all the way down Harbour Lane. || А потом однажды весной он страшно поругался с ней. Их крики было слышно по всей Харбор-лейн.
+The next week he was gone to Boston. || Через неделю он уехал в Бостон.
+And as far as I know, he and Bridget haven't spoken since." || И, насколько я знаю, они с Бриджет с тех пор не разговаривают».
+
+"Is he still alive?" asked Maggie. || «Он ещё жив?» — спросила Мэгги.
+Phil hesitated. || Фил помедлила.
+"There was a rumour, years ago, that he came back to Ireland. That he was living on one of the islands. || «Много лет назад ходил слух, что он вернулся в Ирландию. Что живёт на одном из островов.
+But people say all kinds of things, love. I don't know if it's true." || Но люди чего только не говорят, милая. Не знаю, правда ли это».
+
+Later, in her room, Maggie looked at the photo for a long time. || Позже, в своей комнате, Мэгги долго смотрела на фотографию.
+Her mother, laughing, with her head back and her eyes closed. || Мама смеётся, запрокинув голову и закрыв глаза.
+Her mother, who had married Maggie's father two years later, and been a good wife, and a quiet woman, for forty years. || Мама, которая через два года вышла замуж за папу Мэгги и сорок лет была хорошей женой и тихой женщиной.
+Had she ever been this happy again? || Была ли она ещё когда-нибудь так счастлива?
+Maggie did not know. And that, she realised, was the saddest thing of all. || Мэгги не знала. И это, поняла она, было самым грустным.
+
+# A Plan || План
+Maggie had planned to stay in Inishcarra for one week. || Мэгги собиралась пробыть в Инишкарре одну неделю.
+At the end of the week, she phoned Kate and told her she was staying a little longer. || В конце недели она позвонила Кейт и сказала, что задержится ещё немного.
+"How much longer?" said Kate. || «Насколько дольше?» — спросила Кейт.
+"I don't know yet. Until Christmas, maybe." || «Пока не знаю. Может, до Рождества».
+There was a silence on the phone. || В трубке повисла тишина.
+"Mum. Is this about a fisherman?" || «Мам. Это из-за рыбака?»
+"It's about a bookshop," said Maggie. "And a little bit about a headmaster." || «Это из-за книжного магазина, — сказала Мэгги. — И чуть-чуть из-за директора школы».
+"A headmaster!" Kate screamed so loudly that Maggie had to hold the phone away from her ear. || «Директора школы!» — завопила Кейт так громко, что Мэгги пришлось отодвинуть телефон от уха.
+
+The next morning Maggie arrived at Fahy's Books with a laptop, a notebook and a plan. || На следующее утро Мэгги пришла в «Книги Фахи» с ноутбуком, блокнотом и планом.
+She and Aoife sat at the kitchen table, and Maggie explained it step by step. || Они с Ифой сели за кухонный стол, и Мэгги объяснила всё по шагам.
+"First, the old books in the back room. We count them, we photograph the good ones, and we sell them online. || «Первое — старые книги в задней комнате. Мы их пересчитываем, фотографируем хорошие и продаём онлайн.
+Collectors pay a lot for first editions and old Irish books. || Коллекционеры платят много за первые издания и старые ирландские книги.
+Second, a small website, so people can find you and order books by post. || Второе — небольшой сайт, чтобы люди могли вас найти и заказывать книги по почте.
+Third, coffee." || Третье — кофе».
+"Coffee?" || «Кофе?»
+"A coffee machine, three small tables by the window, and Nuala's scones. || «Кофемашина, три столика у окна и булочки Нуалы.
+People come for a coffee, they stay for a book. It works in every town in Ireland." || Люди заходят на кофе, а остаются ради книги. Так работает в каждом городе Ирландии».
+
+Aoife's eyes were shining. Then they stopped shining. || Глаза Ифы засияли. Потом перестали.
+"Even if all that works, it won't be eighteen thousand by Christmas." || «Даже если всё это сработает, к Рождеству не будет восемнадцати тысяч».
+"No," said Maggie. "That's why we need the fourth thing." || «Нет, — сказала Мэгги. — Поэтому нам нужна четвёртая вещь».
+She turned the notebook around. In big letters she had written: HARBOUR BOOK FESTIVAL. || Она развернула блокнот. Большими буквами там было написано: КНИЖНЫЙ ФЕСТИВАЛЬ В ГАВАНИ.
+
+"One weekend in December," Maggie said. "Writers, music, storytelling for children, a book market on the pier. || «Одни выходные в декабре, — сказала Мэгги. — Писатели, музыка, сказки для детей, книжная ярмарка на пирсе.
+Tickets, food, raffles. The whole town helps. || Билеты, еда, лотерея. Помогает весь город.
+People love a festival, and they love it even more if it's for a good cause." || Люди любят фестивали, а ещё больше — если ради хорошего дела».
+"In December? In the rain?" || «В декабре? Под дождём?»
+"This is Ireland, love. If we wait for good weather, we'll wait forever." || «Это Ирландия, милая. Если ждать хорошей погоды, будем ждать вечно».
+Aoife laughed, and for a moment she looked about twelve years old. || Ифа рассмеялась и на мгновение выглядела лет на двенадцать.
+
+"We have to ask Auntie Bridget," she said. "It's still her shop." || «Надо спросить тётю Бриджет, — сказала она. — Это всё ещё её магазин».
+Maggie had been afraid of that. || Мэгги этого и боялась.
+
+They found Bridget in her armchair by the fire, reading with a magnifying glass. || Они нашли Бриджет в кресле у камина: она читала с лупой.
+Aoife explained everything — the books, the website, the coffee, the festival. || Ифа объяснила всё — книги, сайт, кофе, фестиваль.
+Bridget listened without a word. || Бриджет слушала молча.
+When Aoife finished, the old woman closed her book. || Когда Ифа закончила, пожилая женщина закрыла книгу.
+"No," she said. || «Нет», — сказала она.
+
+"Auntie Bridget—" || «Тётя Бриджет...»
+"This is a bookshop, Aoife. Not a café. Not a circus. || «Это книжный магазин, Ифа. Не кафе. Не цирк.
+My father did not build it so that tourists could spill coffee on the books. || Мой отец строил его не для того, чтобы туристы проливали кофе на книги.
+And I will not have the whole town feeling sorry for us." || И я не допущу, чтобы весь город нас жалел».
+She looked at Maggie. "Or a stranger from Dublin telling us how to live." || Она посмотрела на Мэгги. «Или чтобы чужая женщина из Дублина учила нас жить».
+
+Something in Aoife seemed to break. || Что-то в Ифе словно надломилось.
+"Then what do you want, Auntie Bridget? Do you want the bank to take it? || «Тогда чего ты хочешь, тётя Бриджет? Хочешь, чтобы банк его забрал?
+Because that's what will happen. On the thirty-first of December. I read the letter. || Потому что так и будет. Тридцать первого декабря. Я прочитала письмо.
+We owe them eighteen thousand euro." || Мы должны им восемнадцать тысяч евро».
+
+The fire crackled. Captain lifted his head and looked from one woman to the other. || В камине затрещал огонь. Капитан поднял голову и посмотрел то на одну, то на другую.
+Bridget's face went very pale. || Бриджет сильно побледнела.
+For the first time, Maggie saw that her hands were shaking. || Впервые Мэгги увидела, что у неё дрожат руки.
+"Eighteen thousand," Bridget repeated quietly. || «Восемнадцать тысяч», — тихо повторила Бриджет.
+She turned her face to the fire, and she did not say anything else. || Она отвернулась к огню и больше ничего не сказала.
+But she did not say no again. || Но и «нет» больше не сказала.
+
+# New Shelves || Новые полки
+"Silence means yes," said Phil. || «Молчание — знак согласия», — сказала Фил.
+"In Bridget Fahy's case, silence means she is too proud to say yes," said Nuala. || «В случае Бриджет Фахи молчание значит, что она слишком гордая, чтобы сказать "да"», — сказала Нуала.
+"Same thing," said Sister Josephine, and poured herself another glass of wine. || «Это одно и то же», — сказала сестра Жозефина и налила себе ещё бокал вина.
+
+It was Thursday again, and the Thursday Ladies had become the Festival Committee. || Снова был четверг, и Четверговые дамы превратились в Фестивальный комитет.
+Nobody had asked them. They had simply decided. || Никто их не просил. Они просто решили.
+Phil would be in charge of food, because she knew every cook in West Cork. || Фил отвечала за еду, потому что знала каждую повариху в Западном Корке.
+Nuala would bake. Gráinne would bring her tractor to pull a stage onto the pier. || Нуала будет печь. Грайне пригонит трактор, чтобы вытащить сцену на пирс.
+Sister Josephine would write to every writer she knew, which, it turned out, was a lot of them. || Сестра Жозефина напишет всем писателям, которых знает, а их, как выяснилось, было немало.
+"I taught half of them," she said. "They're still afraid of me." || «Половину из них я учила, — сказала она. — Они до сих пор меня боятся».
+
+But first, the shop had to change. || Но сначала магазин должен был измениться.
+The tables for the coffee needed space, and the old shelves near the window were falling apart. || Для кофейных столиков нужно было место, а старые полки у окна разваливались.
+"I know someone who can help," said Aoife, and her cheeks went slightly pink. || «Я знаю, кто может помочь», — сказала Ифа, и её щёки слегка порозовели.
+
+His name was Rory Keane, and he built boats in a big shed at the end of the harbour. || Его звали Рори Кин, и он строил лодки в большом сарае в конце гавани.
+He was about thirty, with dark curly hair, sawdust on his clothes and very blue eyes. || Ему было около тридцати: тёмные кудрявые волосы, опилки на одежде и очень голубые глаза.
+He arrived on Saturday morning with a van full of wood and a radio playing old rock songs. || Он приехал в субботу утром с фургоном, полным досок, и радио, игравшим старый рок.
+"Morning, Aoife," he said, and smiled at her. || «Доброе утро, Ифа», — сказал он и улыбнулся ей. || m
+Aoife said good morning back, then walked straight into a bookcase. || Ифа ответила «доброе утро» и тут же врезалась в книжный шкаф.
+Maggie, who was watching, decided that Rory Keane was going to be very important to this story. || Мэгги, которая наблюдала за ними, решила, что Рори Кин будет очень важен для этой истории.
+
+Half the town came to help. || Помогать пришло полгорода.
+Tom brought six children from the school, who carried books up and down the stairs like ants. || Том привёл шестерых школьников, которые носили книги вверх и вниз по лестнице, как муравьи.
+Gráinne took the old shelves away on her tractor. || Грайне увезла старые полки на тракторе.
+Phil made sandwiches for everybody and told everybody what to do. || Фил делала всем бутерброды и всем говорила, что делать.
+Even the fishermen from the pier came in to look and give advice that nobody needed. || Даже рыбаки с пирса заходили посмотреть и дать советы, которые никому не были нужны.
+"You're putting that shelf in crooked, Rory," said one of them. || «Ты криво ставишь эту полку, Рори», — сказал один из них. || m
+"It's not crooked, Jimmy. The floor is crooked," said Rory. "This building is two hundred years old." || «Она не кривая, Джимми. Это пол кривой, — сказал Рори. — Этому зданию двести лет». || m
+
+Bridget stayed in her armchair at the back, with the door open just a little. || Бриджет сидела в кресле в глубине, приоткрыв дверь совсем чуть-чуть.
+Every now and then Maggie saw her watching. || То и дело Мэгги замечала, что та наблюдает.
+Once, when the children were singing a song from the radio, Maggie was almost sure she saw her smile. || Однажды, когда дети пели песню с радио, Мэгги почти уверена была, что увидела у неё улыбку.
+
+In the afternoon Maggie and Tom were in the back room, counting old books. || Днём Мэгги и Том сидели в задней комнате и пересчитывали старые книги.
+Tom knew a lot about books, and he got very excited about the strangest things. || Том многое знал о книгах и сильно волновался из-за самых странных вещей.
+"Look at this! A school book from 1890! The teacher's notes are still in it!" || «Смотрите! Школьный учебник 1890 года! В нём ещё пометки учителя!» || m
+"Is it worth anything?" asked Maggie. || «Он чего-нибудь стоит?» — спросила Мэгги.
+"Probably not," said Tom happily. "But isn't it wonderful?" || «Наверное, нет, — радостно сказал Том. — Но разве не чудесно?» || m
+Maggie laughed. She realised she had been laughing a lot lately. || Мэгги рассмеялась. Она поняла, что в последнее время много смеётся.
+
+Some of the books were worth something. || Некоторые книги чего-то стоили.
+By the end of the day they had found a first edition of a famous Irish novel, three old maps of Cork, and a book of poems signed by the poet. || К концу дня они нашли первое издание знаменитого ирландского романа, три старые карты Корка и книгу стихов с автографом поэта.
+Maggie looked them up on her laptop. || Мэгги поискала их в ноутбуке.
+Together, they were worth about four thousand euro. || Вместе они стоили около четырёх тысяч евро.
+"Four thousand," said Aoife, when she heard. "Four thousand! Rory, did you hear?" || «Четыре тысячи, — сказала Ифа, услышав. — Четыре тысячи! Рори, слышал?»
+And she threw her arms around Rory's neck, and then remembered who he was, and went red, and let go. || И она бросилась Рори на шею, потом вспомнила, кто он, покраснела и отпустила.
+Rory looked as if he did not mind at all. || По виду Рори, он был совсем не против.
+
+That night, when everyone had gone, Maggie stood alone in the shop. || Ночью, когда все ушли, Мэгги стояла одна в магазине.
+The new shelves smelled of fresh wood. The floor was clean. || Новые полки пахли свежим деревом. Пол был чистым.
+By the window there was space for three small tables, and the streetlight came in through the glass. || У окна освободилось место для трёх столиков, и сквозь стекло падал свет фонаря.
+Fourteen thousand euro to go, she thought. Seven weeks. || Осталось четырнадцать тысяч евро, подумала она. Семь недель.
+Behind her, a soft voice said, "My father would hate it." || Позади неё тихий голос сказал: «Отцу бы это не понравилось».
+Maggie turned. Bridget was standing in the doorway. || Мэгги обернулась. В дверях стояла Бриджет.
+"And my brother," said Bridget, "would have loved it." || «А брату, — сказала Бриджет, — понравилось бы».
+
+# The Storm || Буря
+The storm arrived on a Tuesday in the middle of November. || Буря пришла во вторник, в середине ноября.
+All day the radio warned people to stay at home. || Весь день радио предупреждало людей сидеть дома.
+The fishing boats stayed in the harbour, tied with double ropes, and the waves crashed over the end of the pier. || Рыбацкие лодки стояли в гавани, привязанные двойными канатами, а волны перехлёстывали через край пирса.
+By four o'clock it was dark, and the wind was so strong that the rain flew sideways. || К четырём часам стемнело, и ветер был так силён, что дождь летел вбок.
+
+Maggie was in the shop with Aoife, putting the first old books into parcels for the post. || Мэгги была в магазине с Ифой — они упаковывали первые старые книги для отправки по почте.
+The website had been online for ten days, and orders were coming in from Dublin, London, even New York. || Сайт работал уже десять дней, и заказы приходили из Дублина, Лондона, даже из Нью-Йорка.
+Not many, but every one of them made Aoife dance around the shop. || Немного, но от каждого Ифа пускалась в пляс по магазину.
+
+At half past five, all the lights went out. || В половине шестого погас весь свет.
+"Power cut," said Aoife in the dark. "It happens every winter. There are candles in the kitchen." || «Отключили электричество, — сказала Ифа в темноте. — Каждую зиму так. На кухне есть свечи».
+They lit candles and put them on the counter and on the new shelves, far from the books. || Они зажгли свечи и расставили их на прилавке и на новых полках, подальше от книг.
+In the soft yellow light, the shop looked like a picture from another century. || В мягком жёлтом свете магазин был похож на картину из другого века.
+
+Then the bell rang, and Phil came in, wet from head to foot, with a basket. || Тут звякнул колокольчик, и вошла Фил, промокшая с головы до ног, с корзинкой.
+"My whole house is dark and I'm not sitting alone in it like an old witch," she said. "I brought soup." || «У меня весь дом без света, и я не собираюсь сидеть там одна, как старая ведьма, — сказала она. — Я принесла суп».
+Ten minutes later Nuala arrived with scones, then Gráinne with a bag of turf for the fire. || Через десять минут пришла Нуала с булочками, потом Грайне с мешком торфа для камина.
+Sister Josephine came last, brought by Tom in his car, because she was too small to walk in the wind. || Последней пришла сестра Жозефина — её привёз на машине Том, потому что она была слишком маленькой, чтобы идти против ветра.
+"I'd blow away to America," she said, "and I've no interest in America." || «Меня бы унесло в Америку, — сказала она, — а Америка мне ни к чему».
+
+Soon the fire was burning, the soup was hot, and the shop was full of candlelight and voices. || Вскоре в камине горел огонь, суп был горячим, а магазин наполнился светом свечей и голосами.
+Outside the storm screamed, but inside it was warm. || Снаружи бушевала буря, а внутри было тепло.
+Then the door at the back opened, and Bridget came out, holding a candle of her own. || Потом открылась дверь в глубине, и вышла Бриджет со своей свечой.
+Everyone went quiet. || Все замолчали.
+"Well?" said Bridget. "Is there any of that soup left, or did Phil eat it all?" || «Ну? — сказала Бриджет. — Осталось хоть немного супа, или Фил всё съела?»
+Phil laughed so loudly that it broke the silence, and Aoife quickly brought her aunt a chair by the fire. || Фил расхохоталась так громко, что тишина разбилась, и Ифа быстро принесла тёте стул к камину.
+
+They told stories, the way people in Ireland have always done on dark nights. || Они рассказывали истории, как ирландцы всегда делали тёмными ночами.
+Gráinne, who never said anything, told a long and very funny story about a cow that got into the church. || Грайне, которая никогда ничего не говорила, рассказала длинную и очень смешную историю про корову, забравшуюся в церковь.
+Sister Josephine told a ghost story that made Aoife hold Maggie's hand. || Сестра Жозефина рассказала историю о привидении, от которой Ифа схватила Мэгги за руку.
+Tom told them about his first day as a teacher, when he fell into the school pond in front of thirty children. || Том рассказал о своём первом дне учителем, когда он упал в школьный пруд на глазах у тридцати детей.
+"They still call me Mr Splash," he said. "Their children call me Mr Splash." || «Меня до сих пор зовут мистер Плюх, — сказал он. — Их дети зовут меня мистер Плюх». || m
+
+Then there was a pause, and Bridget spoke. || Потом наступила пауза, и заговорила Бриджет.
+"The worst storm I ever saw was in 1979," she said. || «Самую страшную бурю я видела в 1979-м», — сказала она.
+Everyone looked at her. Bridget never told stories. || Все посмотрели на неё. Бриджет никогда не рассказывала историй.
+"A boat was in trouble near the island, and my father was too sick to go out. || «Лодка попала в беду у острова, а отец был слишком болен, чтобы выйти в море.
+So my brother went. Seán. He was twenty-four. || Поэтому пошёл мой брат. Шон. Ему было двадцать четыре.
+He took my father's boat out in that sea, in the dark, and he brought back three men. || Он вывел отцовскую лодку в это море, в темноте, и привёз троих мужчин.
+I stood at the top of the lighthouse all night with a lamp, so that he could find his way home." || Я всю ночь простояла наверху маяка с фонарём, чтобы он нашёл дорогу домой».
+She looked into the fire. || Она смотрела в огонь.
+"He was a brave boy, my brother. Braver than me." || «Он был храбрым парнем, мой брат. Храбрее меня».
+
+Nobody said anything for a while. The candles flickered. || Какое-то время никто ничего не говорил. Свечи мерцали.
+Maggie wanted to ask so many questions, but something told her to wait. || Мэгги хотела задать столько вопросов, но что-то подсказывало ей подождать.
+It was Aoife who spoke at last, very softly. || Заговорила наконец Ифа, очень тихо.
+"Auntie Bridget, why don't you ever talk about him?" || «Тётя Бриджет, почему ты никогда о нём не говоришь?»
+Bridget stood up slowly, holding her stick. || Бриджет медленно поднялась, опираясь на палку.
+"Because some things are easier to forget than to forgive," she said. || «Потому что некоторые вещи легче забыть, чем простить», — сказала она.
+"Goodnight, everyone. Thank you for the soup, Phil." || «Спокойной ночи всем. Спасибо за суп, Фил».
+
+When the door closed behind her, Phil let out a long breath. || Когда за ней закрылась дверь, Фил протяжно выдохнула.
+"Forty-five years I've known that woman," she said, "and that's the most she's ever said about her brother." || «Сорок пять лет я знаю эту женщину, — сказала она, — и это самое большое, что она когда-либо сказала о брате».
+Outside, the wind was beginning to drop. || Снаружи ветер начинал стихать.
+Through the window Maggie could see the lighthouse, still turning, still sending its light out over the dark sea. || В окно Мэгги видела маяк — он всё так же вращался и посылал свет в тёмное море.
+Easier to forget than to forgive, she thought. || Легче забыть, чем простить, подумала она.
+But who needed to forgive whom? || Но кто кого должен был простить?
+
+# Behind the Wall || За стеной
+The storm left damage all over Inishcarra. || Буря оставила разрушения по всей Инишкарре.
+Trees were down, two boats were broken, and the roof of the church had lost some of its slates. || Деревья повалило, две лодки разбило, а с крыши церкви сорвало часть черепицы.
+At Fahy's Books, the rain had come in through the wall at the back of the shop. || В «Книгах Фахи» дождь просочился сквозь стену в глубине магазина.
+There was a big brown stain behind the oldest bookcase, and the wood was soft and wet. || За самым старым книжным шкафом появилось большое бурое пятно, а дерево стало мягким и мокрым.
+
+Rory came on Wednesday morning to look at it. || Рори пришёл в среду утром посмотреть.
+"The bookcase has to come off the wall," he said. "We need to let the wall dry, or the whole thing will rot." || «Шкаф надо снять со стены, — сказал он. — Нужно дать стене просохнуть, иначе всё сгниёт». || m
+It took him, Tom and Maggie almost an hour to empty the bookcase and move it. || У него, Тома и Мэгги ушёл почти час, чтобы освободить шкаф и сдвинуть его.
+It was very heavy and very old, and it did not want to move. || Он был очень тяжёлым и очень старым и не хотел сдвигаться.
+When at last it came away from the wall, a cloud of dust filled the air. || Когда он наконец отошёл от стены, воздух наполнило облако пыли.
+
+Behind it, low down, there was a small wooden door in the wall. || За ним, у самого пола, в стене была маленькая деревянная дверца.
+It was no bigger than a book, and it had been painted the same colour as the wall. || Она была не больше книги и выкрашена в тот же цвет, что и стена.
+"A cupboard," said Tom. "Old houses are full of them." || «Тайник, — сказал Том. — Старые дома полны таких». || m
+Rory opened it with the end of a screwdriver. || Рори открыл её концом отвёртки.
+Inside, there was a biscuit tin. || Внутри была жестянка из-под печенья.
+
+Maggie carried the tin to the kitchen table, and Aoife came to look. || Мэгги отнесла жестянку на кухонный стол, и Ифа подошла посмотреть.
+The tin was rusty, and the picture on the lid showed a Christmas scene from many years ago. || Жестянка была ржавой, а на крышке была рождественская картинка многолетней давности.
+Inside there were letters. || Внутри были письма.
+Six of them, in blue envelopes, with Dublin stamps from 1979. || Шесть штук, в голубых конвертах, с дублинскими марками 1979 года.
+They were all addressed to the same person: "Seán Fahy, The Lighthouse Cottage, Inishcarra, Co. Cork." || Все они были адресованы одному человеку: «Шону Фахи, Домик смотрителя маяка, Инишкарра, графство Корк».
+And none of them had been opened. || И ни одно из них не было вскрыто.
+
+Maggie knew the handwriting immediately. || Мэгги сразу узнала почерк.
+She had seen it on birthday cards and shopping lists and notes on the kitchen table all her life. || Она видела его на открытках ко дню рождения, в списках покупок и записках на кухонном столе всю жизнь.
+"These are from my mother," she said. Her voice did not sound like her own. || «Это от мамы», — сказала она. Голос звучал как чужой.
+
+The letters were in order, with dates on the back. || Письма лежали по порядку, с датами на обороте.
+The first one was from the second of September, 1979. || Первое было от второго сентября 1979 года.
+The last one was from the twentieth of December. || Последнее — от двадцатого декабря.
+Six letters in four months, from Annie in Dublin to Seán in Inishcarra. || Шесть писем за четыре месяца, от Энни из Дублина Шону в Инишкарру.
+And Seán had never received a single one. || И Шон не получил ни одного.
+
+"Someone hid them," said Aoife. She had gone very white. || «Кто-то их спрятал», — сказала Ифа. Она сильно побледнела.
+"Someone took them from the postman and put them behind the bookcase, where nobody would ever look." || «Кто-то забирал их у почтальона и прятал за шкафом, где никто никогда бы не стал искать».
+Nobody said the name. They did not need to. || Никто не назвал имени. В этом не было нужды.
+Only one person had lived in this house in 1979 and was still alive. || Только один человек жил в этом доме в 1979-м и был до сих пор жив.
+
+Tom put his hand gently on Maggie's shoulder. || Том мягко положил руку Мэгги на плечо.
+"Do you want to read them?" he asked. "Or do you want to wait?" || «Хотите их прочитать? — спросил он. — Или подождёте?» || m
+Maggie looked at the six blue envelopes for a long time. || Мэгги долго смотрела на шесть голубых конвертов.
+They were not hers. They were not even her mother's anymore. || Они были не её. Они уже даже не были мамиными.
+They belonged to a man called Seán Fahy, who had waited for them forty-five years ago and never got them. || Они принадлежали человеку по имени Шон Фахи, который ждал их сорок пять лет назад и так и не получил.
+"I'll read one," she said finally. "Only the first one. I need to know what she said." || «Я прочитаю одно, — сказала она наконец. — Только первое. Мне нужно знать, что она написала».
+
+Her hands were shaking as she opened it. || Её руки дрожали, когда она вскрывала конверт.
+"Dear Seán," her mother had written. "I'm so sorry I left without saying goodbye. || «Дорогой Шон, — писала мама. — Мне так жаль, что я уехала, не попрощавшись.
+I never got your letter, you see. I waited all week for you to say something, and you said nothing. || Понимаешь, я так и не получила твоего письма. Я всю неделю ждала, что ты что-нибудь скажешь, а ты ничего не сказал.
+So I thought you didn't want me to stay, and I was too proud to ask. || И я решила, что ты не хочешь, чтобы я осталась, а спросить мне не позволила гордость.
+But I love you, Seán. I loved you all summer. || Но я люблю тебя, Шон. Я любила тебя всё лето.
+If you want me, write to me, and I will come back on the next bus. || Если я тебе нужна, напиши мне, и я вернусь следующим же автобусом.
+I'll wait for your answer. Annie." || Я буду ждать твоего ответа. Энни».
+
+Maggie put the letter down on the table. || Мэгги положила письмо на стол.
+Two letters, she thought. Two letters that never arrived. || Два письма, подумала она. Два письма, которые так и не дошли.
+His letter, hidden in a book. Her letters, hidden in a wall. || Его письмо, спрятанное в книге. Её письма, спрятанные в стене.
+And two people who each believed, for the rest of their lives, that the other had not cared enough to answer. || И два человека, каждый из которых всю оставшуюся жизнь верил, что другому было всё равно и он не ответил.
+
+# The Confession || Признание
+Maggie did not wait. || Мэгги не стала ждать.
+She took the biscuit tin and the green book of poems, and she knocked on the door at the back of the shop. || Она взяла жестянку и зелёную книгу стихов и постучала в дверь в глубине магазина.
+"Come in," said Bridget. || «Войдите», — сказала Бриджет.
+She was sitting in her armchair by the window, and when she saw the tin in Maggie's hands, she closed her eyes. || Она сидела в кресле у окна и, увидев жестянку в руках Мэгги, закрыла глаза.
+For a moment she looked very old and very tired. || На мгновение она показалась очень старой и очень усталой.
+"So," she said quietly. "You found them." || «Итак, — тихо сказала она. — Вы их нашли».
+
+Maggie sat down opposite her. Aoife stood in the doorway, holding on to the frame. || Мэгги села напротив. Ифа стояла в дверях, держась за косяк.
+"Why?" said Maggie. That was all. || «Почему?» — сказала Мэгги. Только это.
+Bridget was silent for so long that Maggie thought she would not answer. || Бриджет молчала так долго, что Мэгги решила, что ответа не будет.
+Then she began to speak, slowly, looking out at the grey sea. || Потом она заговорила, медленно, глядя на серое море.
+
+"That summer, my father was dying. The doctor told us he would not see Christmas. || «В то лето отец умирал. Врач сказал нам, что он не доживёт до Рождества.
+My mother was already gone. Mick, my younger brother, was only nineteen. || Матери к тому времени уже не было. Мику, младшему брату, было всего девятнадцать.
+The shop was in debt, even then. And the lighthouse needed a keeper until it became automatic. || Магазин был в долгах уже тогда. А маяку нужен был смотритель, пока его не сделают автоматическим.
+I was twenty-six. I could not do it all alone." || Мне было двадцать шесть. Я не могла справиться со всем одна».
+
+She turned her stick slowly in her hands. || Она медленно вертела палку в руках.
+"And then your mother came. Annie. Everyone loved her. Seán loved her. || «А потом приехала ваша мама. Энни. Все её любили. Шон её любил.
+I could see it in his face every day. I knew that if she asked him, he would go to Dublin with her. || Я видела это по его лицу каждый день. Я знала: если она позовёт, он уедет с ней в Дублин.
+And then what would happen to us? To my father? To the shop and the lighthouse?" || И что тогда стало бы с нами? С отцом? С магазином и маяком?»
+
+"So you hid his letter," said Maggie. || «И вы спрятали его письмо», — сказала Мэгги.
+"I found it on the kitchen table, the night before he wanted to give it to her. || «Я нашла его на кухонном столе накануне вечера, когда он хотел отдать его ей.
+I read it. I'm not proud of that. || Я его прочитала. Я этим не горжусь.
+I put it inside the book of poems on the top shelf, and I told myself I would give it back to him in the morning. || Я вложила его в книгу стихов на верхней полке и сказала себе, что утром верну ему.
+But in the morning, I didn't. And the next morning, I didn't either. || Но утром не вернула. И на следующее утро тоже.
+On Sunday he went to the lighthouse at sunset and waited for her. She didn't come, because she didn't know. || В воскресенье он пошёл к маяку на закате и ждал её. Она не пришла, потому что не знала.
+And on Monday she left on the first bus." || А в понедельник уехала первым автобусом».
+
+Aoife made a small sound, like a cry. Bridget did not look at her. || Ифа издала тихий звук, похожий на всхлип. Бриджет не посмотрела на неё.
+"Then her letters started to come. I knew her handwriting. I was always at the shop when the postman came. || «Потом стали приходить её письма. Я знала её почерк. Я всегда была в магазине, когда приходил почтальон.
+The first time, I meant to give it to him. I swear to God I did. || В первый раз я собиралась отдать ему. Богом клянусь, собиралась.
+But I thought, if I give him this one, I have to give him the other letter too, and then he'll know what I did. || Но подумала: если отдам это, придётся отдать и то, другое письмо, и тогда он узнает, что я сделала.
+So I hid it. And then it was easier to hide the next one. And the next." || И я спрятала его. А потом было легче спрятать следующее. И следующее».
+
+"And when he found out?" asked Maggie. || «А когда он узнал?» — спросила Мэгги.
+Bridget's face twisted with pain. || Лицо Бриджет исказилось от боли.
+"In the spring, after my father died, Seán found one of the envelopes. An empty one. I had been careless. || «Весной, после смерти отца, Шон нашёл один из конвертов. Пустой. Я была неосторожна.
+He knew her handwriting too. He knew what I had done, even if he didn't know where the letters were. || Он тоже знал её почерк. Он понял, что я сделала, даже если не знал, где письма.
+He said terrible things to me. They were all true. || Он наговорил мне ужасных вещей. Всё было правдой.
+He went to Dublin to look for her, but she had moved, and her family would not tell him where. || Он поехал в Дублин искать её, но она переехала, а её семья не сказала ему куда.
+A week later he went to Boston. He has not spoken to me for forty-four years." || Через неделю он уехал в Бостон. Он не разговаривает со мной сорок четыре года».
+
+The room was very quiet. Outside, a seagull called. || В комнате было очень тихо. Снаружи кричала чайка.
+"I was going to burn them," said Bridget. "A hundred times. But I couldn't. || «Я собиралась их сжечь, — сказала Бриджет. — Сто раз. Но не смогла.
+So I put them behind the bookcase, and I tried to forget they were there. || Тогда я спрятала их за шкаф и пыталась забыть, что они там.
+And then, last spring, a woman phoned from Dublin and asked for a green book of poems. || А потом, прошлой весной, из Дублина позвонила женщина и спросила про зелёную книгу стихов.
+Aoife told me about it at dinner. I knew who it was immediately. || Ифа рассказала мне об этом за ужином. Я сразу поняла, кто это.
+And I said nothing. Again." || И опять ничего не сказала».
+
+Bridget finally looked at Maggie. Her eyes were full of tears behind her thick glasses. || Бриджет наконец посмотрела на Мэгги. За толстыми очками её глаза были полны слёз.
+"I took your mother's life away from her, Mrs Doyle. And my brother's. || «Я отняла у вашей мамы её жизнь, миссис Дойл. И у брата тоже.
+You can say anything you want to me. I deserve all of it." || Можете говорить мне что угодно. Я всё это заслужила».
+
+Maggie had been angry all morning. || Мэгги всё утро была в ярости.
+She had come into the room ready to shout. || Она вошла в комнату, готовая кричать.
+But now, looking at this old woman who had carried her terrible secret alone for forty-five years, she found that the anger was gone. || Но сейчас, глядя на эту пожилую женщину, которая сорок пять лет одна несла свою страшную тайну, она поняла, что гнев прошёл.
+"My mother had a good life," she said slowly. "She had my father, who was kind to her. And she had me. || «У мамы была хорошая жизнь, — медленно сказала она. — У неё был папа, который был к ней добр. И у неё была я.
+I don't think you took her life away. But I think you took something from her. And from him." || Не думаю, что вы отняли у неё жизнь. Но, думаю, вы кое-что у неё забрали. И у него».
+She put the biscuit tin on Bridget's knees. || Она поставила жестянку Бриджет на колени.
+"Where is he, Miss Fahy? Where is Seán?" || «Где он, мисс Фахи? Где Шон?»
+
+# The Island || Остров
+Seán Fahy had come back from Boston twenty years before. || Шон Фахи вернулся из Бостона двадцать лет назад.
+He had not come back to Inishcarra. || В Инишкарру он не вернулся.
+He lived alone on Inishbeg, a small island two miles out in the bay, where only nine people lived in winter. || Он жил один на Инишбеге — маленьком острове в двух милях от берега, где зимой жило всего девять человек.
+Bridget had known it all along. On clear days, she said, she could see the smoke from his chimney. || Бриджет знала это всё время. В ясные дни, сказала она, ей был виден дым из его трубы.
+"Every morning for twenty years I have looked out of this window," she said, "and I have never had the courage to go." || «Двадцать лет я каждое утро смотрю в это окно, — сказала она, — и мне ни разу не хватило смелости поехать».
+
+"Will you come with me?" Maggie asked her. || «Поедете со мной?» — спросила её Мэгги.
+Bridget shook her head. || Бриджет покачала головой.
+"He doesn't want to see me. And it's not my story to tell him. It's your mother's." || «Он не хочет меня видеть. И это не мне ему рассказывать. Это история вашей мамы».
+
+So on Saturday morning, Maggie went to the island without her. || И в субботу утром Мэгги поехала на остров без неё.
+Rory took her in his own boat, a small blue one that he had built himself. || Рори повёз её на своей лодке — маленькой синей, которую построил сам.
+Tom came too. "In case you need someone to talk to on the way back," he said. || Том поехал тоже. «На случай, если на обратном пути вам понадобится собеседник», — сказал он. || m
+The sea was calm and grey, and the island grew slowly bigger in front of them: green fields, black rocks and a few white houses. || Море было спокойным и серым, а остров медленно рос перед ними: зелёные поля, чёрные скалы и несколько белых домиков.
+Maggie held the biscuit tin on her knees all the way, the way her mother used to hold her handbag on the bus. || Всю дорогу Мэгги держала жестянку на коленях, как мама когда-то держала сумочку в автобусе.
+
+The house was at the end of a narrow road, near the shore. || Дом стоял в конце узкой дороги, у берега.
+It was small and very neat, with a vegetable garden and a lot of firewood stacked against the wall. || Он был маленьким и очень опрятным, с огородом и большой поленницей у стены.
+An old man was working in the garden. || В огороде работал пожилой человек.
+He was tall and thin, with white hair and a white beard, and when he stood up, Maggie saw that he had Bridget's sharp eyes. || Он был высоким и худым, с белыми волосами и белой бородой, и когда он выпрямился, Мэгги увидела у него острые глаза Бриджет.
+"Can I help you?" he said. He did not sound very friendly. || «Чем могу помочь?» — сказал он не слишком дружелюбно. || m
+
+"Mr Fahy?" said Maggie. "My name is Maggie Doyle. I think you knew my mother. Her name was Annie Byrne." || «Мистер Фахи? — сказала Мэгги. — Меня зовут Мэгги Дойл. Думаю, вы знали мою маму. Её звали Энни Бёрн».
+For a long moment Seán Fahy did not move. || Долгое мгновение Шон Фахи не двигался.
+Then the spade fell out of his hand. || Потом лопата выпала у него из рук.
+"Annie," he said. It was almost a whisper. || «Энни», — сказал он. Почти шёпотом. || m
+He looked at Maggie's face carefully, as if he was reading it. || Он внимательно смотрел на лицо Мэгги, будто читал его.
+"You have her eyes," he said. "Is she... is she with you?" || «У вас её глаза, — сказал он. — Она... она с вами?» || m
+"No," said Maggie gently. "I'm sorry. She died in April." || «Нет, — мягко сказала Мэгги. — Мне жаль. Она умерла в апреле».
+
+Seán sat down on the garden wall, and he put his face in his hands. || Шон сел на садовую ограду и закрыл лицо руками.
+Rory and Tom quietly walked away down to the shore. || Рори и Том тихо отошли к берегу.
+Maggie sat down next to the old man, and she waited. || Мэгги села рядом со стариком и ждала.
+
+After a while, she told him everything. || Через какое-то время она рассказала ему всё.
+The parcel that came after her mother's death. The green book. The letter inside it. || Посылку, пришедшую после маминой смерти. Зелёную книгу. Письмо в ней.
+The photo in the blue album. The biscuit tin behind the bookcase. || Фотографию в синем альбоме. Жестянку за книжным шкафом.
+And then she gave him the tin. || А потом отдала ему жестянку.
+
+Seán opened the first letter with fingers that did not work very well. || Шон вскрыл первое письмо пальцами, которые плохо слушались.
+He read it slowly. Then he read it again. || Он медленно прочитал его. Потом прочитал ещё раз.
+"She waited for my answer," he said. "All that time, she was waiting for me, and I thought..." || «Она ждала моего ответа, — сказал он. — Всё это время она ждала меня, а я думал...» || m
+He could not finish. || Он не смог договорить.
+"You thought she didn't want you," said Maggie. "And she thought you didn't want her." || «Вы думали, что не нужны ей, — сказала Мэгги. — А она думала, что не нужна вам».
+
+Seán looked out at the sea for a long time. || Шон долго смотрел на море.
+"I went to Dublin, you know. In 1980. I walked the streets for a week, looking for her. || «Я ведь ездил в Дублин. В 1980-м. Неделю ходил по улицам, искал её. || m
+Her aunt told me she was engaged to another man. That she was happy. That I should leave her alone. || Её тётя сказала, что она помолвлена с другим. Что она счастлива. Что мне надо оставить её в покое. || m
+So I did. I went to America, and I tried to stop thinking about her." || Так я и сделал. Уехал в Америку и пытался перестать о ней думать». || m
+He smiled sadly. "I never managed it. Not for one day." || Он грустно улыбнулся. «Так и не вышло. Ни на один день». || m
+
+"Was she happy?" he asked suddenly. "With your father?" || «Она была счастлива? — вдруг спросил он. — С вашим отцом?» || m
+Maggie thought about it honestly. || Мэгги честно задумалась.
+"She was content," she said. "He was a good man, and he loved her very much. || «Она была довольна, — сказала она. — Он был хорошим человеком и очень её любил.
+But I never saw her laugh the way she laughs in that photo. Not once." || Но я ни разу не видела, чтобы она смеялась так, как на той фотографии. Ни разу».
+She took the photo out of her pocket and gave it to him. || Она достала фотографию из кармана и протянула ему.
+Seán looked at the four young people in front of the bookshop for a long time. || Шон долго смотрел на четверых молодых людей перед книжным магазином.
+"Bridget took this photo," he said at last. "No. Wait. Bridget is in it." || «Это фото сделала Бриджет, — сказал он наконец. — Нет. Подождите. Бриджет на нём есть». || m
+He touched the tall serious girl with the glasses, and his face changed. || Он коснулся высокой серьёзной девушки в очках, и его лицо изменилось.
+"How is she?" he asked, very quietly. "My sister. How is she?" || «Как она? — спросил он совсем тихо. — Моя сестра. Как она?» || m
+
+# The Way Back || Обратный путь
+Maggie told him the truth. || Мэгги сказала ему правду.
+That Bridget was old and not very well. That her eyes were bad and her hips were worse. || Что Бриджет стара и не очень здорова. Что у неё плохо со зрением, а с бёдрами ещё хуже.
+That the shop was in trouble, and that the bank wanted eighteen thousand euro by the end of the year. || Что у магазина беда и что банк требует восемнадцать тысяч евро до конца года.
+That Bridget had kept the letters for forty-five years because she could not burn them. || Что Бриджет хранила письма сорок пять лет, потому что не смогла их сжечь.
+And that every morning, for twenty years, she had looked out of her window at the smoke from his chimney. || И что двадцать лет каждое утро она смотрела из окна на дым из его трубы.
+
+Seán listened without a word. || Шон слушал молча.
+When Maggie had finished, he stood up and walked to the edge of his garden, and looked across the water towards Inishcarra. || Когда Мэгги закончила, он встал, подошёл к краю огорода и посмотрел через воду в сторону Инишкарры.
+From here, the town was just a line of small coloured houses, and the lighthouse was a white point at the end of it. || Отсюда город был лишь полоской маленьких цветных домиков, а маяк — белой точкой на её конце.
+"She stood at the top of that lighthouse all night with a lamp, once," he said. "Did she tell you that?" || «Однажды она всю ночь простояла наверху этого маяка с фонарём, — сказал он. — Она вам рассказывала?» || m
+"She did," said Maggie. "In the storm. She said you were braver than her." || «Рассказывала, — ответила Мэгги. — Во время бури. Она сказала, что вы были храбрее её».
+Seán made a sound that was half a laugh and half something else. || Шон издал звук — наполовину смех, наполовину что-то другое.
+"Braver. I ran away to America for twenty years. She stayed and kept everything going." || «Храбрее. Я сбежал в Америку на двадцать лет. А она осталась и тянула всё». || m
+
+He was quiet for a while. Then he turned around. || Какое-то время он молчал. Потом обернулся.
+"I can't forgive her, Mrs Doyle. Not today. Maybe not ever. || «Я не могу её простить, миссис Дойл. Не сегодня. Может, никогда. || m
+What she did was wrong, and it hurt two people very badly." || То, что она сделала, было неправильно, и это очень сильно ранило двоих». || m
+"I understand," said Maggie. || «Я понимаю», — сказала Мэгги.
+"But she was twenty-six, and frightened, and our father was dying. || «Но ей было двадцать шесть, она была напугана, а наш отец умирал. || m
+And I was so angry that I never asked her why. I just left." || А я был так зол, что даже не спросил её почему. Просто уехал». || m
+He picked up the biscuit tin and held it against his chest. || Он взял жестянку и прижал её к груди.
+"I need some time," he said. "Will you leave me the letters?" || «Мне нужно время, — сказал он. — Оставите мне письма?» || m
+"They're yours," said Maggie. "They always were." || «Они ваши, — сказала Мэгги. — Всегда были вашими».
+
+Before she left, Seán went into the house and came back with something in his hand. || Перед её уходом Шон зашёл в дом и вернулся с чем-то в руке.
+It was a small, old notebook with a black cover. || Это был маленький старый блокнот в чёрной обложке.
+"Your mother left this in the cottage when she went back to Dublin," he said. "I've kept it all these years. || «Ваша мама оставила это в домике, когда уехала в Дублин, — сказал он. — Я хранил его все эти годы. || m
+I think it should belong to you now." || Думаю, теперь он должен принадлежать вам». || m
+Maggie opened it. It was full of her mother's handwriting: poems, songs, little drawings of boats and seagulls. || Мэгги открыла его. Он был полон маминого почерка: стихи, песни, маленькие рисунки лодок и чаек.
+On the last page there was a list, under the title "One day." || На последней странице был список под заголовком «Когда-нибудь».
+"One day, I will have a bookshop by the sea. || «Когда-нибудь у меня будет книжный магазин у моря.
+One day, I will sing in public without being afraid. || Когда-нибудь я буду петь на публике и не бояться.
+One day, I will come back to Inishcarra." || Когда-нибудь я вернусь в Инишкарру».
+
+On the boat home, Maggie did not speak for a long time. || В лодке по дороге домой Мэгги долго молчала.
+She held the black notebook in both hands and looked at the water. || Она держала чёрный блокнот обеими руками и смотрела на воду.
+Rory drove the boat slowly, and Tom sat next to her without saying anything. || Рори вёл лодку медленно, а Том сидел рядом с ней молча.
+She was grateful for that. || Она была ему за это благодарна.
+
+Halfway across the bay, she started to cry. || На полпути через залив она заплакала.
+She cried for her mother, who had wanted so many things and had been too proud and too quiet to ask for them. || Она плакала о маме, которая так многого хотела и была слишком гордой и тихой, чтобы попросить.
+She cried for Seán, alone on his island with his letters. || Она плакала о Шоне, одиноком на своём острове с письмами.
+She cried for herself, too, for the job she had lost and the years she had spent being careful and sensible and never quite happy. || Она плакала и о себе — о потерянной работе и о годах, что прожила осторожно и благоразумно, но так и не по-настоящему счастливо.
+Tom did not say "Don't cry." He did not say anything at all. || Том не сказал «Не плачьте». Он вообще ничего не сказал.
+He just put his arm around her shoulders and let her cry. || Он просто обнял её за плечи и дал ей выплакаться.
+
+When they reached the pier, the sun was going down, and the lighthouse had just come on. || Когда они подошли к пирсу, солнце садилось и маяк только что зажёгся.
+Maggie wiped her eyes and looked at Tom. || Мэгги вытерла глаза и посмотрела на Тома.
+"I'm sorry," she said. "I'm not usually like this." || «Простите, — сказала она. — Обычно я не такая».
+"Like what?" said Tom. "Human?" || «Какая? — сказал Том. — Живая?» || m
+She laughed, and it was a real laugh. || Она рассмеялась, и это был настоящий смех.
+
+That night, in her room at Phil's house, Maggie read her mother's list again. || Ночью в своей комнате у Фил Мэгги снова перечитала мамин список.
+A bookshop by the sea. Singing without being afraid. Coming back to Inishcarra. || Книжный магазин у моря. Петь и не бояться. Вернуться в Инишкарру.
+Her mother had never done any of them. || Мама не сделала ничего из этого.
+Maggie looked out of the window at the lighthouse for a long time. || Мэгги долго смотрела в окно на маяк.
+Then she took out her laptop, opened the spreadsheet for Fahy's Books, and began to work. || Потом достала ноутбук, открыла таблицу «Книг Фахи» и принялась за работу.
+Thirty-four days until Christmas. || До Рождества оставалось тридцать четыре дня.
+Twelve thousand euro to go. || Оставалось найти двенадцать тысяч евро.
+
+# Kate || Кейт
+In the first week of December, Kate arrived from London. || В первую неделю декабря из Лондона приехала Кейт.
+She had taken two weeks off work, she said, because she needed to see this place for herself. || Она взяла на работе две недели, сказала она, потому что ей нужно было увидеть это место самой.
+"Also, you sound different on the phone, Mum. Happier. I need to know why." || «И ещё, мам, у тебя по телефону другой голос. Счастливее. Мне надо знать почему».
+
+Maggie met her at the bus stop in the rain. || Мэгги встретила её на автобусной остановке под дождём.
+Kate stepped off the bus, looked at the colourful houses, the boats and the grey sea, and said, "Oh. Oh, I see." || Кейт вышла из автобуса, посмотрела на цветные дома, лодки и серое море и сказала: «О. О, теперь понятно».
+Then she hugged her mother for a very long time. || Потом очень долго обнимала маму.
+
+Within two days, Kate knew everybody in Inishcarra, and everybody knew Kate. || За два дня Кейт перезнакомилась со всей Инишкаррой, и вся Инишкарра узнала Кейт.
+Phil adopted her immediately, and fed her three breakfasts a day. || Фил сразу взяла её под крыло и кормила тремя завтраками в день.
+Sister Josephine taught her a card game that she was not allowed to talk about. || Сестра Жозефина научила её карточной игре, о которой нельзя было рассказывать.
+Kate worked in marketing in London, and when she saw the plans for the festival, her eyes lit up. || Кейт работала в маркетинге в Лондоне, и когда она увидела планы фестиваля, у неё загорелись глаза.
+"Who's doing your social media?" she asked. || «Кто ведёт ваши соцсети?» — спросила она.
+Aoife and Maggie looked at each other. || Ифа и Мэгги переглянулись.
+"Our what?" said Phil. || «Наши что?» — спросила Фил.
+
+So Kate took charge of social media. || Так Кейт взялась за соцсети.
+She took photos of everything: the shop, the shelves Rory had built, Nuala's scones, Captain asleep in the window, the lighthouse at sunset. || Она фотографировала всё: магазин, полки, которые построил Рори, булочки Нуалы, спящего в витрине Капитана, маяк на закате.
+She made short videos of Aoife talking about her favourite books. || Она снимала короткие видео, где Ифа рассказывала о любимых книгах.
+At first Aoife was terrified of the camera. By the third video, she was funny and charming, and people loved her. || Сначала Ифа ужасно боялась камеры. К третьему видео она стала забавной и обаятельной, и людям она понравилась.
+One video, of Sister Josephine reviewing a romantic novel with a very serious face, was watched two hundred thousand times. || Одно видео, где сестра Жозефина с очень серьёзным лицом рецензирует любовный роман, посмотрели двести тысяч раз.
+"I'm famous," said Sister Josephine. "Finally." || «Я знаменита, — сказала сестра Жозефина. — Наконец-то».
+
+Orders started coming in from all over the world. || Заказы стали приходить со всего мира.
+Tickets for the festival started selling, first slowly, then fast. || Билеты на фестиваль начали продаваться — сначала медленно, потом быстро.
+Three well-known Irish writers agreed to come, because Sister Josephine had written to them. || Трое известных ирландских писателей согласились приехать, потому что им написала сестра Жозефина.
+A folk band from Kerry offered to play for free. || Фолк-группа из Керри вызвалась играть бесплатно.
+The local radio station phoned to ask for an interview. || Позвонили с местной радиостанции и попросили интервью.
+
+In the middle of all this, Kate watched her mother. || Посреди всего этого Кейт наблюдала за мамой.
+She watched her laughing with Phil, arguing with Bridget about the price of coffee, and walking Bran on the pier with Tom. || Она смотрела, как мама смеётся с Фил, спорит с Бриджет о цене кофе и выгуливает Брана на пирсе с Томом.
+One evening, the two of them sat on the stone bench under the lighthouse with a bag of chips. || Однажды вечером они вдвоём сидели на каменной скамье у маяка с пакетиком картошки.
+"Mum," said Kate. "Can I say something?" || «Мам, — сказала Кейт. — Можно кое-что скажу?»
+"You usually do, love." || «Ты обычно и так говоришь, милая».
+"I haven't seen you like this since before Dad left. Maybe ever." || «Я не видела тебя такой с тех пор, как ушёл папа. А может, вообще никогда».
+
+Maggie looked at the sea. Kate's father had left them when Kate was eight. || Мэгги смотрела на море. Отец Кейт ушёл от них, когда ей было восемь.
+After that, Maggie had worked hard and been careful and sensible, every day, for fifteen years. || После этого Мэгги пятнадцать лет каждый день много работала и была осторожной и благоразумной.
+"Like what?" she asked. || «Какой — такой?» — спросила она.
+"Like Gran in that photo," said Kate. "With your head back, laughing." || «Как бабушка на той фотографии, — сказала Кейт. — Запрокинув голову и смеясь».
+
+They ate their chips in silence for a while. || Какое-то время они молча ели картошку.
+"What are you going to do after Christmas?" Kate asked. || «Что ты будешь делать после Рождества?» — спросила Кейт.
+"Go back to Dublin, I suppose. Sell Gran's house. Look for a job." || «Вернусь в Дублин, наверное. Продам бабушкин дом. Поищу работу».
+"Do you want to?" || «А ты хочешь?»
+Maggie opened her mouth to say "Of course," and found that she could not say it. || Мэгги открыла рот, чтобы сказать «Конечно», и поняла, что не может этого произнести.
+
+"I'm only saying," said Kate, and threw a chip to a seagull, "that Gran had a list. || «Я просто говорю, — сказала Кейт и бросила картошку чайке, — что у бабушки был список.
+And she never did anything on it. || И она ничего из него не сделала.
+And I don't want you to have a list like that, Mum." || И я не хочу, чтобы у тебя был такой список, мам».
+The seagull ate the chip and looked at them for more. || Чайка съела картошку и посмотрела на них в ожидании добавки.
+Maggie put her arm around her daughter. || Мэгги обняла дочь.
+"When did you get so wise?" || «Когда ты стала такой мудрой?»
+"I've always been wise," said Kate. "You just never had time to notice." || «Я всегда была мудрой, — сказала Кейт. — Просто тебе было некогда заметить».
+
+# The Harbour Book Festival || Книжный фестиваль в гавани
+On the morning of the festival, Maggie woke at five o'clock and looked out of the window. || Утром в день фестиваля Мэгги проснулась в пять часов и выглянула в окно.
+It was raining. Of course it was raining. || Шёл дождь. Ну конечно же, шёл дождь.
+By eight o'clock it had stopped, and by ten, to everyone's surprise, the sun came out over the bay. || К восьми он прекратился, а к десяти, ко всеобщему удивлению, над заливом выглянуло солнце.
+"God is a reader," said Sister Josephine. || «Бог — любитель чтения», — сказала сестра Жозефина.
+
+Inishcarra had never looked so beautiful. || Инишкарра никогда не выглядела так красиво.
+Lights were hanging between the colourful houses. Flags were flying from the fishing boats. || Между цветными домами висели гирлянды. На рыбацких лодках развевались флажки.
+On the pier, Gráinne's tractor had pulled a wooden stage into place, and Rory had built a roof over it, just in case. || На пирсе трактор Грайне установил деревянную сцену, а Рори на всякий случай построил над ней навес.
+There were tables full of second-hand books, cakes, jam, knitted hats and fish soup. || Стояли столы с подержанными книгами, пирогами, вареньем, вязаными шапками и рыбным супом.
+Children ran everywhere with balloons, and Bran and Captain ran after the children. || Повсюду бегали дети с воздушными шариками, а Бран и Капитан бегали за детьми.
+
+And the people came. || И люди пришли.
+They came from Cork and Kerry and Dublin, from England and even from Germany, because of Kate's videos. || Они приехали из Корка, Керри и Дублина, из Англии и даже из Германии — благодаря видео Кейт.
+The car park was full by eleven. The B&Bs were full. Phil had rented out her own bedroom and was sleeping on the sofa. || К одиннадцати парковка была забита. Гостевые дома были полны. Фил сдала собственную спальню и спала на диване.
+"I've never been so tired or so rich," she said happily. || «Никогда ещё я не была такой усталой и такой богатой», — радостно сказала она.
+
+Fahy's Books was so full that people had to wait outside to come in. || В «Книгах Фахи» было столько народу, что люди ждали снаружи, чтобы войти.
+Aoife was everywhere at once, selling books, making coffee, answering questions and smiling. || Ифа была везде одновременно: продавала книги, варила кофе, отвечала на вопросы и улыбалась.
+Every time she went past Rory, he gave her a cup of tea and told her to sit down for a minute. || Каждый раз, проходя мимо Рори, она получала от него чашку чая и совет присесть на минутку.
+She never sat down. || Она так и не присела.
+And Bridget sat in her armchair by the till, in her best blue dress, and took the money. || А Бриджет сидела в кресле у кассы в своём лучшем синем платье и принимала деньги.
+She did not smile much. But people said afterwards that they had never seen Bridget Fahy look so proud. || Улыбалась она мало. Но потом люди говорили, что никогда не видели Бриджет Фахи такой гордой.
+
+In the afternoon the writers talked on the stage, and the crowd laughed and clapped. || Днём на сцене выступали писатели, и толпа смеялась и аплодировала.
+Tom organised a storytelling hour for the children, and forty children sat on blankets on the pier and listened with their mouths open. || Том устроил для детей час сказок, и сорок ребятишек сидели на пледах на пирсе и слушали, открыв рты.
+Then the band from Kerry began to play, and people started to dance. || Потом заиграла группа из Керри, и люди пустились в пляс.
+Phil danced with the bishop. Nobody knew why the bishop was there. || Фил танцевала с епископом. Никто не знал, откуда там взялся епископ.
+
+At six o'clock, as the sun went down behind the lighthouse, the singer of the band came to the microphone. || В шесть часов, когда солнце садилось за маяком, к микрофону подошёл солист группы.
+"We've been told," he said, "that there's a lady here who has never sung in public in her life. || «Нам сказали, — произнёс он, — что здесь есть дама, которая ни разу в жизни не пела на публике. || m
+And that her mother used to sing on this pier, forty-five years ago. || И что её мама пела на этом пирсе сорок пять лет назад. || m
+Maggie Doyle, would you come up here?" || Мэгги Дойл, поднимитесь к нам?» || m
+
+Maggie looked around in horror. Kate was grinning. Phil was clapping. Tom was smiling at her. || Мэгги в ужасе огляделась. Кейт широко улыбалась. Фил хлопала. Том улыбался ей.
+"I can't," Maggie said. "I really can't sing." || «Я не могу, — сказала Мэгги. — Я правда не умею петь».
+"Neither could your mother, at first," said Phil. "She learned on this pier. Go on." || «Твоя мама поначалу тоже не умела, — сказала Фил. — Она научилась на этом пирсе. Давай».
+
+Maggie walked up the steps to the stage. Her legs felt like water. || Мэгги поднялась по ступенькам на сцену. Ноги были как ватные.
+She looked at the crowd, at the hundreds of faces, at the lighthouse behind them, white and gold in the last of the sun. || Она посмотрела на толпу, на сотни лиц, на маяк позади них — бело-золотой в последних лучах солнца.
+She thought of the list in the black notebook. One day, I will sing in public without being afraid. || Она подумала о списке в чёрном блокноте. Когда-нибудь я буду петь на публике и не бояться.
+She was afraid. She sang anyway. || Ей было страшно. Она всё равно запела.
+
+She sang an old Irish song that her mother used to sing to her when she was small, very quietly, at bedtime. || Она спела старую ирландскую песню, которую мама тихонько пела ей перед сном, когда она была маленькой.
+Her voice shook at the beginning. Then the band joined in softly behind her, and her voice grew stronger. || Сначала голос дрожал. Потом группа тихонько подхватила, и голос окреп.
+By the second verse, half the crowd was singing with her. || Ко второму куплету с ней пела половина толпы.
+And when she finished, there was a moment of complete silence, and then the whole pier exploded with noise. || А когда она закончила, на мгновение стало совершенно тихо — а потом весь пирс взорвался шумом.
+
+When Maggie came down from the stage, Kate was crying, Phil was crying, and Tom was looking at her in a way that made her heart beat faster. || Когда Мэгги спустилась со сцены, Кейт плакала, Фил плакала, а Том смотрел на неё так, что у неё забилось сердце.
+But Maggie was looking past them, at the end of the pier. || Но Мэгги смотрела мимо них, в конец пирса.
+A small blue boat had just arrived. || Туда только что подошла маленькая синяя лодка.
+And a tall old man with a white beard was climbing slowly up the steps from the water. || И высокий старик с белой бородой медленно поднимался по ступеням от воды.
+
+# Brother and Sister || Брат и сестра
+The crowd went quiet as Seán Fahy walked along the pier. || Толпа затихла, когда Шон Фахи пошёл по пирсу.
+The older people knew him at once. || Люди постарше сразу его узнали.
+"Is that...?" "It can't be." "Seán Fahy, after all these years!" || «Неужели это...?» «Не может быть». «Шон Фахи, спустя столько лет!»
+An old fisherman took off his cap. Another one put down his glass. || Старый рыбак снял кепку. Другой поставил свой стакан.
+Seán nodded to them, one by one, but he did not stop. || Шон кивал им по очереди, но не останавливался.
+He was walking towards Harbour Lane, towards the blue shop with the broken sign. || Он шёл к Харбор-лейн, к синему магазину со сломанной вывеской.
+
+Maggie ran after him. So did Aoife. || Мэгги побежала за ним. Ифа тоже.
+At the door of the shop, Seán stopped. || У двери магазина Шон остановился.
+He looked up at the sign: "FAH 'S BOOKS." || Он поднял глаза на вывеску: «ФАХ  КНИГИ».
+"The Y fell off the winter I left," he said. "I always meant to fix it." || «Буква Y отвалилась той зимой, когда я уехал, — сказал он. — Я всё собирался её починить». || m
+Then he looked at Aoife, and his face became very soft. || Потом он посмотрел на Ифу, и его лицо стало очень мягким.
+"You're Mick's girl," he said. "You have his hair." || «Ты дочка Мика, — сказал он. — У тебя его волосы». || m
+Aoife could not speak. She just nodded, with tears running down her face. || Ифа не могла говорить. Она только кивнула, и слёзы текли у неё по лицу.
+
+Inside, the shop was still full of people. || Внутри магазин был всё ещё полон людей.
+But when Seán came through the door, they moved back, without a word, to make a path for him. || Но когда Шон вошёл, они молча расступились, освобождая ему путь.
+At the end of the path, by the till, Bridget was sitting in her armchair in her best blue dress. || В конце этого пути, у кассы, в кресле сидела Бриджет в своём лучшем синем платье.
+She had seen him through the window. She was holding on to her stick with both hands. || Она увидела его в окно. Она держалась за палку обеими руками.
+She tried to stand up and could not. || Она попыталась встать и не смогла.
+
+Seán walked slowly across the shop and stood in front of her. || Шон медленно пересёк магазин и встал перед ней.
+For a long moment neither of them said anything. || Долгое мгновение никто из них ничего не говорил.
+Forty-four years, Maggie thought. Forty-four years of silence, and two miles of water. || Сорок четыре года, подумала Мэгги. Сорок четыре года молчания и две мили воды.
+"Hello, Bridget," said Seán. || «Здравствуй, Бриджет», — сказал Шон. || m
+"Hello, Seán," said Bridget. Her voice was very small. || «Здравствуй, Шон», — сказала Бриджет. Голос у неё был совсем тихий.
+
+"I read her letters," Seán said. "All six of them." || «Я прочитал её письма, — сказал Шон. — Все шесть». || m
+Bridget closed her eyes. "I know. I'm sorry. I'm so sorry. I have been sorry every single day." || Бриджет закрыла глаза. «Я знаю. Прости. Мне так жаль. Мне жаль каждый божий день».
+"You should have told me." || «Тебе надо было мне сказать». || m
+"I know." || «Я знаю».
+"You should have told me forty years ago. Twenty years ago. Last year." || «Тебе надо было сказать мне сорок лет назад. Двадцать лет назад. В прошлом году». || m
+"I know." || «Я знаю».
+
+Seán was quiet for a moment. Then he did something that nobody expected. || Шон помолчал. А потом сделал то, чего никто не ожидал.
+He got down on one knee in front of her chair, slowly, because he was an old man too. || Он опустился на одно колено перед её креслом — медленно, потому что он тоже был стариком.
+"And I should have asked you why," he said. "Instead of running away. || «А мне надо было спросить тебя почему, — сказал он. — Вместо того чтобы сбежать. || m
+I left you here alone, with our father dying and a shop full of debts and a lighthouse to keep. || Я оставил тебя здесь одну — с умирающим отцом, магазином в долгах и маяком на руках. || m
+You were wrong, Bridget. But so was I." || Ты была неправа, Бриджет. Но и я тоже». || m
+
+Bridget opened her eyes. She looked at her brother's face, so old and so familiar. || Бриджет открыла глаза. Она смотрела на лицо брата — такое старое и такое родное.
+Then she put her thin hand on his white hair, the way she used to when he was a little boy. || Потом положила свою худую руку на его седые волосы — так, как делала, когда он был маленьким.
+"You were always braver than me," she whispered. || «Ты всегда был храбрее меня», — прошептала она.
+"No," said Seán. "You were the brave one. I was just the one in the boat." || «Нет, — сказал Шон. — Храброй была ты. А я был просто тем, кто в лодке». || m
+
+Somewhere in the shop, someone started to cry. It was Phil, of course. || Где-то в магазине кто-то заплакал. Конечно, это была Фил.
+Then someone started to clap, and then everyone was clapping, and Sister Josephine shouted "About time!" from the back. || Потом кто-то захлопал, потом хлопали уже все, а сестра Жозефина крикнула сзади: «Давно пора!»
+Seán stood up, with Aoife helping him on one side and Maggie on the other. || Шон поднялся — с одной стороны ему помогала Ифа, с другой Мэгги.
+He looked around the shop: at the new shelves, the coffee tables, the crowd of people holding books. || Он оглядел магазин: новые полки, кофейные столики, толпу людей с книгами в руках.
+"Well," he said. "Somebody has been busy." || «Ну, — сказал он. — Кто-то тут хорошо поработал». || m
+
+That night, when the festival was over and the last visitors had gone, they counted the money at the kitchen table. || Ночью, когда фестиваль закончился и последние гости разошлись, они пересчитали деньги за кухонным столом.
+Maggie, Aoife, Kate, Rory, Tom, Bridget and Seán. || Мэгги, Ифа, Кейт, Рори, Том, Бриджет и Шон.
+Tickets, books, coffee, cakes, the raffle, the online orders and donations from people all over the world. || Билеты, книги, кофе, пироги, лотерея, онлайн-заказы и пожертвования от людей со всего мира.
+Maggie added it all up twice, because she could not believe it. || Мэгги сложила всё дважды, потому что не могла поверить.
+"Twenty-one thousand, four hundred euro," she said. || «Двадцать одна тысяча четыреста евро», — сказала она.
+For a second there was complete silence. || На секунду повисла полная тишина.
+Then Aoife screamed, and Rory picked her up and swung her around the kitchen, and Captain barked, and Bridget laughed — really laughed, for the first time in forty-five years. || Потом Ифа завизжала, Рори подхватил её и закружил по кухне, Капитан залаял, а Бриджет засмеялась — по-настоящему засмеялась, впервые за сорок пять лет.
+
+# New Chapters || Новые главы
+On the twentieth of December, Maggie and Aoife went to the bank in Skibbereen. || Двадцатого декабря Мэгги и Ифа поехали в банк в Скибберине.
+The manager was a young man in a very expensive suit. || Управляющим был молодой человек в очень дорогом костюме.
+Maggie smiled to herself. They were the same everywhere. || Мэгги улыбнулась про себя. Они везде одинаковые.
+Aoife put an envelope on his desk. "Eighteen thousand euro," she said. "Paid in full." || Ифа положила конверт ему на стол. «Восемнадцать тысяч евро, — сказала она. — Полностью».
+The young man looked at the money, then at the papers, then at Aoife. || Молодой человек посмотрел на деньги, потом на бумаги, потом на Ифу.
+"Well," he said. "This is a surprise. Congratulations." || «Что ж, — сказал он. — Это неожиданно. Поздравляю». || m
+"Thank you," said Aoife. "And we'd like to talk about a small business loan for next year. || «Спасибо, — сказала Ифа. — И мы хотели бы обсудить небольшой кредит для бизнеса на следующий год.
+My business partner has a plan." || У моего бизнес-партнёра есть план».
+She looked at Maggie, and Maggie opened her laptop. || Она посмотрела на Мэгги, и Мэгги открыла ноутбук.
+
+Business partner. It had been Bridget's idea. || Бизнес-партнёр. Это была идея Бриджет.
+The day after the festival, she had called Maggie into the back room and closed the door. || На следующий день после фестиваля она позвала Мэгги в заднюю комнату и закрыла дверь.
+"I'm seventy-one years old," she said, "and I'm tired. Aoife loves this shop, but she can't do it alone. || «Мне семьдесят один год, — сказала она, — и я устала. Ифа любит этот магазин, но одна она не справится.
+She needs someone sensible. Someone who understands numbers and isn't afraid of bank managers. || Ей нужен кто-то благоразумный. Кто-то, кто понимает в цифрах и не боится банковских управляющих.
+I would like to give her half of the shop. And I would like to offer you the other half, Mrs Doyle. If you want it." || Я хотела бы отдать ей половину магазина. А другую половину предложить вам, миссис Дойл. Если вы хотите».
+Maggie had stared at her. || Мэгги уставилась на неё.
+"Miss Fahy, I don't have the money to buy half a bookshop." || «Мисс Фахи, у меня нет денег, чтобы купить полкнижного магазина».
+"I'm not selling it," said Bridget. "I'm paying a debt. An old one. To your mother." || «Я его не продаю, — сказала Бриджет. — Я плачу долг. Старый. Вашей маме».
+She looked out of the window at the island. || Она посмотрела в окно на остров.
+"And please, for God's sake, call me Bridget." || «И, ради Бога, зовите меня Бриджет».
+
+Maggie had not said yes immediately. || Мэгги не сказала «да» сразу.
+She had walked for a long time on the beach, thinking. || Она долго гуляла по пляжу и думала.
+About her mother's house in Dublin, which she could sell. || О мамином доме в Дублине, который можно продать.
+About the job she did not have and did not want anymore. || О работе, которой у неё не было и которой она больше не хотела.
+About Kate, who said, "Mum, if you don't say yes, I'll never speak to you again." || О Кейт, которая сказала: «Мам, если ты не согласишься, я с тобой больше никогда не заговорю».
+About Tom. || О Томе.
+And about a list in a black notebook: One day, I will have a bookshop by the sea. || И о списке в чёрном блокноте: Когда-нибудь у меня будет книжный магазин у моря.
+In the end, it was not a difficult decision at all. || В конце концов решение оказалось совсем не трудным.
+
+Other things changed in Inishcarra that December. || В тот декабрь в Инишкарре изменилось и другое.
+Seán did not go back to the island. || Шон не вернулся на остров.
+He moved into the lighthouse cottage with the green door, which had been empty for years, and he started fixing it. || Он переехал в домик смотрителя с зелёной дверью, пустовавший много лет, и начал его чинить.
+Every morning he walked down to the shop, and he and Bridget drank tea together by the fire. || Каждое утро он спускался в магазин, и они с Бриджет пили чай у камина.
+Sometimes they talked. Sometimes they argued, loudly, about books or politics or the right way to make soup. || Иногда они разговаривали. Иногда громко спорили — о книгах, о политике или о том, как правильно варить суп.
+"Forty-four years of arguments to catch up on," said Phil. "They'd better hurry." || «Сорок четыре года споров надо наверстать, — сказала Фил. — Пусть поторопятся».
+On the third day, Seán climbed a ladder and put the Y back on the sign. || На третий день Шон залез на лестницу и вернул букву Y на вывеску.
+FAHY'S BOOKS. After forty-four years, it was complete again. || «КНИГИ ФАХИ». Спустя сорок четыре года вывеска снова была целой.
+
+And on the Thursday before Christmas, Rory Keane came into the shop with sawdust in his hair and a small box in his hand. || А в четверг перед Рождеством Рори Кин пришёл в магазин с опилками в волосах и маленькой коробочкой в руке.
+The Thursday Ladies were all there, of course. Phil saw the box first and grabbed Nuala's arm. || Четверговые дамы, конечно, были все в сборе. Фил первой увидела коробочку и схватила Нуалу за руку.
+Rory did not get down on one knee. He was too nervous. || Рори не встал на одно колено. Он слишком нервничал.
+He just held the box out to Aoife and said, "I built you some shelves. Will you marry me?" || Он просто протянул коробочку Ифе и сказал: «Я построил тебе полки. Ты выйдешь за меня?» || m
+It was not the most romantic speech in history. || Это была не самая романтичная речь в истории.
+Aoife said yes before he finished. || Ифа сказала «да», прежде чем он договорил.
+Sister Josephine said she had known since October, and opened a bottle of champagne that she had been keeping in her handbag for exactly this moment. || Сестра Жозефина сказала, что знала это с октября, и открыла бутылку шампанского, которую держала в сумочке как раз для такого случая.
+
+Later that evening, Tom walked Maggie home to Phil's house. || Позже вечером Том проводил Мэгги до дома Фил.
+It was cold and clear, and the stars were very bright over the harbour. || Было холодно и ясно, и над гаванью ярко горели звёзды.
+At the door, he stopped. || У двери он остановился.
+"I hear you're staying," he said. || «Я слышал, вы остаётесь», — сказал он. || m
+"I hear the same," said Maggie. || «Я слышала то же самое», — сказала Мэгги.
+"Good," said Tom. He looked at his shoes. Then he looked at her. || «Хорошо», — сказал Том. Он посмотрел на свои ботинки. Потом посмотрел на неё. || m
+"Maggie, would you like to have dinner with me some evening? A real dinner. Not chips on a bench." || «Мэгги, вы бы не хотели как-нибудь поужинать со мной? По-настоящему поужинать. Не картошкой на скамейке». || m
+"I like chips on a bench," said Maggie. || «Мне нравится картошка на скамейке», — сказала Мэгги.
+"Then we'll start with dinner," said Tom, "and finish with chips." || «Тогда начнём с ужина, — сказал Том, — а закончим картошкой». || m
+Maggie laughed, with her head back and her eyes closed. || Мэгги рассмеялась, запрокинув голову и закрыв глаза.
+And she said yes. || И сказала «да».
+
+# Never Forget the Lighthouse || Никогда не забывай маяк
+On Christmas Eve, the whole of Inishcarra came to Fahy's Books. || В сочельник вся Инишкарра пришла в «Книги Фахи».
+It was the first time, but everyone already said it would become a tradition, the way things do in small towns. || Так было впервые, но все уже говорили, что это станет традицией — так бывает в маленьких городах.
+There was mulled wine and mince pies and a fire in the fireplace. || Был глинтвейн, рождественские пирожки и огонь в камине.
+The children sat on the floor and listened to Tom reading a Christmas story. || Дети сидели на полу и слушали, как Том читает рождественскую историю.
+Captain wore a red ribbon around his neck and looked very unhappy about it. || На Капитане был красный бант, и он выглядел этим очень недовольным.
+
+Maggie stood behind the counter and watched them all. || Мэгги стояла за прилавком и смотрела на них всех.
+Phil was telling Nuala a story that was clearly not true. || Фил рассказывала Нуале историю, которая явно была неправдой.
+Gráinne was talking — actually talking — to a shy farmer from the next village. || Грайне разговаривала — по-настоящему разговаривала — с застенчивым фермером из соседней деревни.
+Aoife and Rory were looking at wedding magazines, and Rory was pretending to be interested. || Ифа и Рори листали свадебные журналы, и Рори делал вид, что ему интересно.
+Kate, who had decided to stay for Christmas, was filming everything for the shop's three hundred thousand followers. || Кейт, решившая остаться на Рождество, снимала всё для трёхсот тысяч подписчиков магазина.
+And Bridget and Seán sat side by side in two armchairs by the fire, sharing a plate of biscuits, and arguing quietly about a book. || А Бриджет и Шон сидели рядом в двух креслах у камина, делили тарелку печенья и тихо спорили о какой-то книге.
+
+At six o'clock, Seán stood up and tapped his glass. || В шесть часов Шон встал и постучал по бокалу.
+"Before the sun goes down," he said, "I'd like to ask a favour of all of you. || «Пока не село солнце, — сказал он, — я хотел бы попросить вас всех об одолжении. || m
+Would you walk with me to the lighthouse?" || Пройдётесь со мной до маяка?» || m
+
+So they all went out together into the cold, clear evening: || И они все вместе вышли в холодный ясный вечер:
+the Thursday Ladies, the fishermen, the children, the teacher and the boatbuilder, the old woman with her stick and the old man with his white beard. || Четверговые дамы, рыбаки, дети, учитель и лодочный мастер, пожилая женщина с палкой и старик с белой бородой.
+They walked slowly along the pier, past the boats with their Christmas lights, to the white lighthouse at the end. || Они медленно шли по пирсу, мимо лодок с рождественскими огнями, к белому маяку в конце.
+The sky over the sea was pink and gold. || Небо над морем было розово-золотым.
+
+Seán had the key. He had kept it for forty-five years, he said, in case. || У Шона был ключ. Он хранил его сорок пять лет, сказал он, на всякий случай.
+He opened the old door, and Maggie, Bridget and Aoife followed him up the narrow stone stairs to the top. || Он открыл старую дверь, и Мэгги, Бриджет и Ифа поднялись за ним по узкой каменной лестнице наверх.
+It took Bridget a long time, with her stick and her bad hips. Seán waited for her on every step. || У Бриджет с её палкой и больными бёдрами это заняло много времени. Шон ждал её на каждой ступеньке.
+At the top, the whole bay lay below them: the town, the harbour, the island, and the endless sea. || Наверху под ними лежал весь залив: город, гавань, остров и бескрайнее море.
+
+Seán took a small green book out of his coat pocket. || Шон достал из кармана пальто маленькую зелёную книгу.
+It was Annie's book of poems. Maggie had given it to him the day before. || Это была книга стихов Энни. Мэгги отдала её ему накануне.
+"Annie and I used to read poems up here," he said. "She always said this was the best place in the world to read a poem. || «Мы с Энни читали здесь стихи, — сказал он. — Она всегда говорила, что это лучшее место на свете, чтобы читать стихи. || m
+I promised her that one day we'd read the last one in the book together. || Я обещал ей, что когда-нибудь мы вместе прочитаем последнее стихотворение в книге. || m
+We never did." || Так и не прочитали». || m
+He opened the book and gave it to Maggie. || Он открыл книгу и протянул её Мэгги.
+"Would you read it for her?" || «Прочитаете его за неё?» || m
+
+Maggie looked at the page. It was a short poem about the sea, and about coming home. || Мэгги посмотрела на страницу. Это было короткое стихотворение о море и о возвращении домой.
+She read it out loud, slowly, while the sun went down into the water. || Она прочитала его вслух, медленно, пока солнце опускалось в воду.
+Her voice did not shake at all. || Голос у неё совсем не дрожал.
+When she finished, nobody spoke. Bridget was holding Seán's hand. Aoife was holding Bridget's. || Когда она закончила, никто не произнёс ни слова. Бриджет держала Шона за руку. Ифа держала руку Бриджет.
+Below them, on the pier, the people of Inishcarra were standing in the last of the light, looking up. || Внизу, на пирсе, жители Инишкарры стояли в последних лучах света и смотрели вверх.
+
+And then the lighthouse came on. || И тут зажёгся маяк.
+The great light began to turn above their heads, slowly, the way it had turned every night for a hundred and seventy years, || Огромный свет начал вращаться у них над головами — медленно, как вращался каждую ночь сто семьдесят лет, —
+sending its beam out over the dark water to every boat that needed to find its way home. || посылая луч над тёмной водой каждой лодке, которой нужно найти дорогу домой.
+"Never forget the lighthouse," Seán said softly. || «Никогда не забывай маяк», — тихо сказал Шон. || m
+"I won't," said Maggie. "I promise." || «Не забуду, — сказала Мэгги. — Обещаю».
+
+Later that night, back in the shop, Maggie took her mother's black notebook out of her bag. || Поздно вечером, вернувшись в магазин, Мэгги достала из сумки мамин чёрный блокнот.
+She turned to the last page, to the list. || Она открыла последнюю страницу — список.
+One day, I will have a bookshop by the sea. || Когда-нибудь у меня будет книжный магазин у моря.
+One day, I will sing in public without being afraid. || Когда-нибудь я буду петь на публике и не бояться.
+One day, I will come back to Inishcarra. || Когда-нибудь я вернусь в Инишкарру.
+Maggie took a pen, and very carefully, next to each line, she put a small tick. || Мэгги взяла ручку и очень аккуратно поставила рядом с каждой строчкой маленькую галочку.
+Then, under the list, in her own handwriting, she wrote one more line. || Потом под списком своим почерком дописала ещё одну строчку.
+"Done, Mam. All of it. For both of us." || «Сделано, мам. Всё. За нас обеих».
+
+Outside, the lighthouse turned and turned over the quiet sea. || Снаружи маяк всё вращался и вращался над спокойным морем.
+In the window of Fahy's Books, a green book of poems stood open on a little stand, || В витрине «Книг Фахи» на маленькой подставке стояла раскрытая зелёная книга стихов,
+with a card beside it in Aoife's careful handwriting: "Not for sale." || а рядом карточка, написанная аккуратным почерком Ифы: «Не продаётся».
+
+`;
+
+const GLOSS = {"accountant": "бухгалтер", "quays": "набережные (в Дублине)", "position": "должность", "no longer": "больше не", "existed": "существовала", "passed away": "умерла (вежливо)", "hot press": "шкаф с бойлером (ирл.)", "love": "милая, дорогая (обращение)", "parcel": "посылка", "sorry for your trouble": "соболезную (ирл.)", "anyway": "всё равно", "faded": "выцветший", "bring back": "вернуть (воспоминания)", "mentioned": "упоминала", "lighthouse": "маяк", "envelope": "конверт", "stamp": "марка", "sunset": "закат", "shaking": "дрожали", "pier": "пирс", "harbour": "гавань", "gran": "бабушка (разг.)", "properly": "по-настоящему", "motorway": "автострада", "chimneys": "дымоходы, трубы", "seagulls": "чайки", "b&b": "гостевой дом с завтраком", "landlady": "хозяйка (жилья)", "politely": "вежливо", "brown bread": "ирландский чёрный хлеб", "apple tart": "яблочный пирог", "mind you": "правда, надо сказать", "dreamer": "мечтатель(ница)", "narrow": "узкий", "chemist": "аптека", "sign": "вывеска", "pile": "стопка, куча", "cave": "пещера", "mess": "беспорядок", "jumper": "свитер", "sleeves": "рукава", "lit up": "просияло", "leaning on": "опираясь на", "bun": "пучок (волос)", "niece": "племянница", "signed": "подписано", "kettle": "чайник", "embarrassed": "смущённая", "lying": "лжёт", "pretended": "притворялся", "retired": "на пенсии", "curls": "кудри", "nun": "монахиня", "priest": "священник", "bishop": "епископ", "the craic": "веселье, движуха (ирл.)", "mighty": "отличный (ирл. разг.)", "owed": "был должен", "biscuit tins": "жестянки из-под печенья", "receipts": "чеки", "bills": "счета", "bank statements": "банковские выписки", "neat": "аккуратный", "spreadsheet": "электронная таблица", "now and then": "время от времени", "nervously": "нервно", "obvious": "очевидный", "second-hand": "подержанный", "worth": "стоящий, стоит", "stared": "уставилась", "doorway": "дверной проём", "calmly": "спокойно", "managed": "справлялись", "whispered": "прошептала", "heating": "отопление", "a fortune": "целое состояние", "mending": "чинить, латать", "nets": "сети", "nodded": "кивнули", "thanks be to god": "слава Богу (ирл.)", "grand": "отличный; нормально (ирл.)", "local": "местный", "cracked": "потрескалась", "automatic": "автоматический", "bench": "скамья", "raincoat": "дождевик", "eejit": "дурачок (ирл.)", "headmaster": "директор школы", "keepers": "смотрители", "cottage": "домик", "candlelight": "свет свечи", "a shame": "жаль, обидно", "sewing machine": "швейная машинка", "loose": "россыпью", "first communions": "первые причастия", "fair hair": "светлые волосы", "fair-haired": "светловолосый", "counter": "прилавок", "deckchair": "шезлонг", "guilty": "виноватый", "belonged": "принадлежала", "clearly": "явно", "engine": "двигатель, мотор", "god forgive me": "прости Господи", "row": "ссора (читается «рау»)", "rumour": "слух", "hesitated": "помедлила", "silence": "тишина, молчание", "step by step": "шаг за шагом", "collectors": "коллекционеры", "first editions": "первые издания", "raffles": "лотереи", "a good cause": "доброе дело", "magnifying glass": "лупа", "spill": "проливать", "crackled": "трещал", "in charge of": "отвечать за", "falling apart": "разваливались", "cheeks": "щёки", "shed": "сарай", "sawdust": "опилки", "van": "фургон", "crooked": "кривой", "ants": "муравьи", "signed by": "с автографом", "power cut": "отключение электричества", "witch": "ведьма", "turf": "торф", "flickered": "мерцали", "forgive": "прощать", "slates": "черепица (сланцевая)", "stain": "пятно", "rot": "гнить", "screwdriver": "отвёртка", "rusty": "ржавый", "lid": "крышка", "addressed": "адресованы", "received": "получил", "careless": "неосторожный", "swear": "клясться", "burn": "сжечь", "deserve": "заслуживаю", "courage": "смелость", "bay": "залив", "spade": "лопата", "engaged": "помолвлена", "content": "довольна (жизнью)", "frightened": "напуганная", "sensible": "благоразумный", "grateful": "благодарна", "wiped": "вытерла", "adopted": "взяла под крыло", "terrified": "в ужасе", "grinning": "широко улыбаясь", "wise": "мудрый", "flags": "флажки", "knitted": "вязаный", "till": "касса", "clapped": "аплодировали", "verse": "куплет", "exploded": "взорвался", "path": "проход, путь", "familiar": "родной, знакомый", "about time": "давно пора", "donations": "пожертвования", "swung": "закружил", "paid in full": "выплачено полностью", "loan": "кредит, заём", "business partner": "бизнес-партнёр", "for god's sake": "ради Бога", "ladder": "стремянка, лестница", "catch up on": "наверстать", "grabbed": "схватила", "mulled wine": "глинтвейн", "mince pies": "рождественские пирожки", "ribbon": "лента, бант", "followers": "подписчики", "a favour": "одолжение", "endless": "бескрайний", "beam": "луч", "tick": "галочка", "mam": "мама (ирл.)", "not for sale": "не продаётся", "christmas eve": "сочельник", "the messages": "покупки, продукты (ирл.)"};
+
+/* ---------- parse ---------- */
+const chapters = [];
+RAW.trim().split("\n").forEach(line=>{
+  line = line.trim();
+  if(line.startsWith("# ")){
+    const [en,ru] = line.slice(2).split("||").map(s=>s.trim());
+    chapters.push({en, ru, paras:[[]]});
+  } else if(!line){
+    const c = chapters[chapters.length-1];
+    if(c && c.paras[c.paras.length-1].length) c.paras.push([]);
+  } else {
+    const [en,ru] = line.split("||").map(s=>s.trim());
+    chapters[chapters.length-1].paras[chapters[chapters.length-1].paras.length-1].push({en,ru});
+  }
+});
+chapters.forEach(c=>{ c.paras = c.paras.filter(p=>p.length); c.flat = c.paras.flat(); });
+
+/* ---------- helpers ---------- */
+const $ = id=>document.getElementById(id);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("harb-"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem("harb-"+k,JSON.stringify(v)); }catch(e){} }
+};
+const esc = s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const keys = Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+const gRe = new RegExp("(^|[^A-Za-zÀ-ÿ'])(" + keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")(?![A-Za-zÀ-ÿ])","gi");
+function markup(en){
+  return esc(en).replace(gRe,(m,pre,w)=>`${pre}<span class="g" data-k="${w.toLowerCase()}">${w}</span>`);
+}
+
+/* ---------- state ---------- */
+let ch = store.get("ch",0); if(ch>=chapters.length) ch=0;
+let cur = store.get("pos",0);
+let lines = store.get("lines",false);
+const set = { rate:store.get("rate2",1), withRu:store.get("withRu",false), size:store.get("size","20"),
+  enVoice:store.get("enVoice",""), ruVoice:store.get("ruVoice","") };
+let playing=false, token=0, wakeLock=null;
+
+/* ---------- render ---------- */
+$("chap").innerHTML = chapters.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c.en)}</option>`).join("");
+function render(){
+  const c = chapters[ch];
+  $("chap").value = ch;
+  $("cover").style.display = ch===0 ? "" : "none";
+  let n=0, html = `<h2>Chapter ${ch+1}. ${esc(c.en)}</h2><div class="h2ru">Глава ${ch+1}. ${esc(c.ru)}</div>`;
+  html += `<div class="${lines?"lines":""}">`;
+  c.paras.forEach(p=>{
+    html += "<p>";
+    p.forEach(s=>{ html += `<span class="s" data-i="${n}">${markup(s.en)}<span class="tr">${esc(s.ru)}</span></span> `; n++; });
+    html += "</p>";
+  });
+  html += "</div>";
+  html += ch<chapters.length-1 ? `<button class="next" id="nextCh">Следующая глава →</button>` : `<div class="end">THE END · КОНЕЦ</div>`;
+  $("book").innerHTML = html;
+  document.querySelectorAll(".book p").forEach(p=>p.style.fontSize=set.size+"px");
+  if($("nextCh")) $("nextCh").onclick=()=>goChapter(ch+1);
+  $("modeBtn").style.background = lines ? "var(--accent-soft)" : "";
+  if(cur>=c.flat.length) cur=0;
+  progress();
+}
+function progress(){
+  const c=chapters[ch];
+  $("progT").textContent = `Глава ${ch+1} из ${chapters.length} · ${cur+1}/${c.flat.length}`;
+  $("progB").style.width = ((cur+1)/c.flat.length*100)+"%";
+}
+function sEl(i){ return document.querySelector(`.s[data-i="${i}"]`); }
+function goChapter(i){ stop(); ch=i; cur=0; store.set("ch",ch); store.set("pos",0); hideSheet(); render(); window.scrollTo({top:0}); }
+
+/* ---------- sheet ---------- */
+let sheetIdx=0, sheetWord="";
+function showSheet(i, word){
+  sheetIdx=i; sheetWord=word||"";
+  document.querySelectorAll(".s.sel").forEach(e=>e.classList.remove("sel"));
+  const el=sEl(i); if(el) el.classList.add("sel");
+  const s=chapters[ch].flat[i];
+  $("wordBox").innerHTML = word ? `<div class="w">${esc(word)}</div><div class="wt">${esc(GLOSS[word.toLowerCase()]||"")}</div>` : "";
+  $("sheetTr").textContent = s.ru;
+  $("sayEn").textContent = word ? "🔊 Слово" : "🔊 Послушать";
+  $("sheet").classList.add("on");
+}
+function hideSheet(){ $("sheet").classList.remove("on"); document.querySelectorAll(".s.sel").forEach(e=>e.classList.remove("sel")); }
+$("sheetX").onclick=hideSheet;
+$("book").addEventListener("click",e=>{
+  const s=e.target.closest(".s"); if(!s) return;
+  const g=e.target.closest(".g");
+  showSheet(+s.dataset.i, g ? g.textContent : "");
+});
+$("sayEn").onclick=()=>{ stop(); getCtx(); const my=++token;
+  const gi = sheetWord ? GKEYS.indexOf(sheetWord.toLowerCase()) : -1;
+  (gi>=0 ? gl().then(G=>G[gi]) : pack(ch).then(P=>P.e[sheetIdx])).then(src=>playFile(src,my, gi>=0?`g${gi}`:`e${ch}_${sheetIdx}`)).catch(()=>alertBox("Не удалось загрузить звук.")); };
+$("fromHere").onclick=()=>{ hideSheet(); cur=sheetIdx; start(); };
+
+/* ---------- audio ---------- */
+const GKEYS = Object.keys(GLOSS);
+const au = new Audio(); au.preload="auto";
+let wakeLockDummy=null;
+let ctx=null, curSrc=null; const bc={};
+function getCtx(){ if(!ctx){ const C=window.AudioContext||window.webkitAudioContext; if(C) ctx=new C(); } if(ctx&&ctx.state!=="running") ctx.resume().catch(()=>{}); return ctx; }
+function b2a(b64){ const bin=atob(b64), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u.buffer; }
+function buf(key,b64){ if(!bc[key]) bc[key]=new Promise((res,rej)=>ctx.decodeAudioData(b2a(b64),res,rej)).catch(e=>{ delete bc[key]; throw e; }); return bc[key]; }
+function playBuf(b,my){ return new Promise(res=>{ if(my!==token) return res();
+  const s=ctx.createBufferSource(); s.buffer=b; s.playbackRate.value=set.rate; s.connect(ctx.destination);
+  curSrc=s; s.onended=()=>{ if(curSrc===s) curSrc=null; res(); }; s.start(); }); }
+function playFile(src, my, key){
+  if(getCtx()){ return buf(key||("x"+src.length+src.slice(40,80)),src).then(b=>playBuf(b,my)).catch(()=>{}); }
+  return new Promise(res=>{
+    if(my!==token) return res();
+    let done=false; const fin=()=>{ if(!done){ done=true; au.onended=au.onerror=null; res(); } };
+    au.onended=fin; au.onerror=fin;
+    au.src="data:audio/mpeg;base64,"+src; au.playbackRate=set.rate;
+    const p=au.play(); if(p&&p.catch) p.catch(()=>{ if(my===token){ stop(); alertBox("Нажмите ▶ ещё раз, чтобы включить звук."); } fin(); });
+  });
+}
+const packs={};
+function pack(i){ if(!packs[i]) packs[i]=fetch(`a/c${i}.json?v=1`).then(r=>r.json()).catch(e=>{ delete packs[i]; throw e; }); return packs[i]; }
+let gpack=null; function gl(){ if(!gpack) gpack=fetch("a/g.json?v=1").then(r=>r.json()).catch(e=>{ gpack=null; throw e; }); return gpack; }
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function keepAwake(){ try{ if("wakeLock" in navigator && !wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>wakeLock=null);} }catch(e){} }
+function release(){ try{ wakeLock&&wakeLock.release(); wakeLock=null; }catch(e){} }
+
+async function loop(my){
+  while(playing && my===token){
+    const c=chapters[ch];
+    document.querySelectorAll(".s.reading").forEach(e=>e.classList.remove("reading"));
+    let P; try{ P=await pack(ch); }catch(e){ stop(); alertBox("Не удалось загрузить звук. Проверьте интернет и нажмите ▶ ещё раз."); return; }
+    if(my!==token) return;
+    if(ch<chapters.length-1) pack(ch+1).catch(()=>{});
+    if(cur===0){ window.scrollTo({top:0,behavior:"smooth"}); await playFile(P.t,my,`t${ch}`); if(my!==token) return; await wait(500); }
+    const el=sEl(cur); if(el){ el.classList.add("reading"); el.scrollIntoView({block:"center",behavior:"smooth"}); }
+    progress(); store.set("pos",cur);
+    if(ctx){ if(cur+1<c.flat.length){ buf(`e${ch}_${cur+1}`,P.e[cur+1]).catch(()=>{}); if(set.withRu) buf(`r${ch}_${cur+1}`,P.r[cur+1]).catch(()=>{}); } if(set.withRu) buf(`r${ch}_${cur}`,P.r[cur]).catch(()=>{}); }
+    await playFile(P.e[cur],my,`e${ch}_${cur}`); if(my!==token) return;
+    if(set.withRu){ await wait(150); await playFile(P.r[cur],my,`r${ch}_${cur}`); if(my!==token) return; }
+    if(set.withRu) await wait(300); if(my!==token) return;
+    if(cur < c.flat.length-1) cur++;
+    else if(ch < chapters.length-1){ ch++; cur=0; store.set("ch",ch); render(); await wait(800); }
+    else { stop(); return; }
+  }
+}
+function start(){
+  getCtx();
+  playing=true; const my=++token; $("play").textContent="⏸"; keepAwake(); loop(my);
+}
+function stop(){
+  playing=false; token++; $("play").textContent="▶"; try{ au.pause(); }catch(e){} try{ if(curSrc){ curSrc.onended=null; curSrc.stop(); curSrc=null; } }catch(e){}
+  document.querySelectorAll(".s.reading").forEach(e=>e.classList.remove("reading")); release();
+}
+function alertBox(t){ $("wordBox").innerHTML=""; $("sheetTr").textContent=t; $("sheet").classList.add("on"); }
+$("play").onclick=()=> playing?stop():start();
+
+/* ---------- controls ---------- */
+$("chap").onchange=e=>goChapter(+e.target.value);
+$("modeBtn").onclick=()=>{ lines=!lines; store.set("lines",lines); const p=playing; render(); if(p){ const el=sEl(cur); el&&el.classList.add("reading"); } };
+$("setBtn").onclick=()=>$("modal").classList.add("on");
+$("modalOk").onclick=()=>$("modal").classList.remove("on");
+$("modal").onclick=e=>{ if(e.target.id==="modal") $("modal").classList.remove("on"); };
+$("rate").value=set.rate; $("rateV").textContent=set.rate+"×";
+$("rate").oninput=e=>{ set.rate=+e.target.value; $("rateV").textContent=set.rate+"×"; store.set("rate2",set.rate); };
+$("withRu").checked=set.withRu; $("withRu").onchange=e=>{ set.withRu=e.target.checked; store.set("withRu",set.withRu); };
+$("size").value=set.size; $("size").onchange=e=>{ set.size=e.target.value; store.set("size",set.size); document.querySelectorAll(".book p").forEach(p=>p.style.fontSize=set.size+"px"); };
+
+render(); pack(ch).catch(()=>{}); gl().catch(()=>{});
+if(cur>0){ const el=sEl(cur); if(el){ el.classList.add("sel"); setTimeout(()=>el.scrollIntoView({block:"center"}),300); } }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&playing) keepAwake(); });
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));}</script>
+</body>
+</html>

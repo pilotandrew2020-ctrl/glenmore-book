@@ -1,533 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1c2130">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Death at Glenmore House — детектив B1</title>
+<title>Книжная полка — английский с переводом</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#ece3d3; --paper:#fbf6ec; --ink:#2a2420; --muted:#7d7064; --line:#e2d5c0;
-  --accent:#9a6a22; --accent-soft:#f3e4c4; --hl:#f6dfa0; --word:#8a4f16;
-  --noir:#1c2130; --noir2:#2a3146; --gold:#d9b46a;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#12141b; --paper:#1a1d26; --ink:#ece6da; --muted:#a59c8e; --line:#2c3040;
-    --accent:#d9b46a; --accent-soft:#2c2a22; --hl:#4a3d1c; --word:#e7b06a; --noir:#0d0f15; --noir2:#1a1e2a; }
-}
+:root{--bg:#ece3d3;--ink:#2a2420;--muted:#7d7064;--noir:#1c2130;--gold:#d9b46a}
+@media (prefers-color-scheme: dark){:root{--bg:#12141b;--ink:#ece6da;--muted:#a59c8e}}
 *{box-sizing:border-box}
-html,body{margin:0;color:var(--ink)}
-body{font-family:Inter,-apple-system,Roboto,sans-serif;-webkit-text-size-adjust:100%;
-  background:var(--bg) radial-gradient(ellipse at 50% -10%,rgba(28,33,48,.18),transparent 60%) fixed}
-.top{position:sticky;top:0;z-index:5;background:var(--noir);
-  display:flex;align-items:center;gap:8px;padding:10px 12px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
-.top select{flex:1;font:600 14px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid #3a4258;
-  background:var(--noir2);color:#f1e7d2;min-width:0}
-.icon{border:1px solid #3a4258;background:var(--noir2);color:var(--gold);border-radius:10px;
-  width:42px;height:38px;font-size:16px;cursor:pointer;flex:0 0 auto;font-weight:700}
-.page{max-width:660px;margin:0 auto;padding:16px 16px 230px}
-.cover{position:relative;overflow:hidden;text-align:center;padding:26px 18px 20px;margin:0 0 14px;border-radius:20px;
-  background:linear-gradient(180deg,#1b2233 0%,#252d42 55%,#3a3a44 100%);color:#efe6d4;box-shadow:0 10px 30px rgba(20,24,36,.28)}
-.cover svg.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;opacity:.95;pointer-events:none}
-.cover .rain{position:absolute;inset:0;pointer-events:none;opacity:.22;
-  background-image:repeating-linear-gradient(105deg,rgba(255,255,255,.55) 0 1px,transparent 1px 14px);
-  background-size:200% 200%;animation:rain 1.2s linear infinite}
-@keyframes rain{to{background-position:-60px 120px}}
-@media (prefers-reduced-motion: reduce){.cover .rain{animation:none}}
-.cover .inner{position:relative}
-.cover .k{font:600 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.cover h1{font:700 31px/1.12 "Playfair Display",Literata,Georgia,serif;margin:10px 0 6px;color:#fff7e6}
-.cover .ru{color:#cfc4b0;font-size:15px}
-.cover .how{margin:18px auto 92px;max-width:440px;font-size:14px;color:#e8dfcd;line-height:1.55;text-align:left;
-  background:rgba(13,16,24,.55);border:1px solid rgba(217,180,106,.35);border-radius:14px;padding:11px 13px;backdrop-filter:blur(4px)}
-.cover .how span{color:#f0c27b!important;border-bottom-color:#f0c27b!important}
-h2{font:700 23px/1.25 "Playfair Display",Literata,Georgia,serif;margin:26px 0 2px;display:flex;align-items:center;gap:10px}
-h2:before{content:"🔍";font-size:18px}
-.h2ru{color:var(--muted);font-size:14px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.book{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px 18px 18px;box-shadow:0 4px 18px rgba(60,40,10,.06)}
-.cover + .book{margin-top:0}
-.book p{font:400 20px/1.7 Literata,Georgia,serif;margin:0 0 16px}
-.s{cursor:pointer;border-radius:5px;transition:background .15s}
-.s.sel{background:var(--accent-soft)}
-.s.reading{background:var(--hl);box-shadow:0 0 0 3px var(--hl)}
-.g{color:var(--word);border-bottom:1.5px dotted var(--word)}
-.lines .s{display:block;margin-bottom:12px}
-.lines .tr{display:block;font:400 15px/1.45 Inter,sans-serif;color:var(--muted);margin-top:3px}
-.tr{display:none}
-.lines .tr{display:block}
-.next{display:block;margin:22px auto 4px;font:600 15px Inter;padding:13px 22px;border-radius:14px;border:none;
-  background:var(--noir);color:var(--gold);cursor:pointer;box-shadow:0 4px 14px rgba(20,24,36,.25)}
-.end{text-align:center;font:700 19px "Playfair Display",serif;color:var(--muted);margin:24px 0 6px}
-.sheet{position:fixed;left:0;right:0;bottom:84px;z-index:6;display:none}
-.sheet.on{display:block}
-.sheet .in{max-width:660px;margin:0 10px 6px;background:var(--paper);border:1px solid var(--line);
-  border-radius:18px;padding:13px 15px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-@media(min-width:680px){.sheet .in{margin-left:auto;margin-right:auto}}
-.sheet .w{font:600 18px Literata,serif;color:var(--word)}
-.sheet .wt{font-size:16px;margin:2px 0 8px}
-.sheet .st{font-size:16px;line-height:1.45}
-.sheet .row{display:flex;gap:8px;margin-top:10px}
-.sheet .row button{flex:1;font:600 14px Inter;padding:10px;border-radius:12px;border:1px solid var(--line);
-  background:var(--bg);color:var(--ink);cursor:pointer}
-.sheet .x{float:right;border:none;background:none;color:var(--muted);font-size:20px;cursor:pointer;margin:-4px -4px 0 6px}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:rgba(28,33,48,.96);backdrop-filter:blur(8px);
-  border-top:1px solid #343c54;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
-.bar .in{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:11px 16px 16px}
-.play{width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;flex:0 0 auto;font-size:22px;color:#1c2130;
-  background:radial-gradient(circle at 35% 30%,#f3d699,#c9993f);box-shadow:0 0 0 4px rgba(217,180,106,.18),0 6px 16px rgba(0,0,0,.35)}
-.prog{flex:1;min-width:0}
-.prog .t{font-size:13px;color:#cfc6b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prog .b{height:5px;background:#3a4258;border-radius:3px;margin-top:7px;overflow:hidden}
-.prog .b i{display:block;height:100%;background:linear-gradient(90deg,#c9993f,#f3d699);width:0}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9;display:none;align-items:flex-end}
-.modal.on{display:flex}
-.modal .in{background:var(--paper);width:100%;max-width:660px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 18px 28px;max-height:85vh;overflow:auto}
-.modal h3{margin:0 0 10px;font:700 19px "Playfair Display",serif}
-.fld{margin:14px 0}
-.fld label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
-.fld select,.fld input[type=range]{width:100%;accent-color:var(--accent)}
-.fld select{font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin:12px 0}
-.chk input{accent-color:var(--accent);width:18px;height:18px}
-.note{font-size:13px;color:var(--muted);line-height:1.45}
-.done{width:100%;margin-top:10px;font:600 15px Inter;padding:13px;border-radius:14px;border:none;background:var(--noir);color:var(--gold);cursor:pointer}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% -10%,rgba(28,33,48,.18),transparent 60%) fixed;color:var(--ink);font-family:Inter,-apple-system,Roboto,sans-serif}
+header{background:var(--noir);color:#f1e7d2;padding:22px 18px 18px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+header .k{font:600 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+header h1{font:700 27px "Playfair Display",Georgia,serif;margin:6px 0 0}
+main{max-width:620px;margin:0 auto;padding:18px 16px 40px}
+.book{display:flex;gap:14px;align-items:stretch;text-decoration:none;color:inherit;background:#fbf6ec;border:1px solid #e2d5c0;
+  border-radius:18px;padding:12px;margin-bottom:14px;box-shadow:0 4px 18px rgba(60,40,10,.08)}
+@media (prefers-color-scheme: dark){.book{background:#1a1d26;border-color:#2c3040}}
+.cover{flex:0 0 96px;height:136px;border-radius:10px;overflow:hidden;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.cover svg{width:100%;height:100%;display:block}
+.info{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.info h2{font:700 19px/1.2 "Playfair Display",Georgia,serif;margin:0 0 3px}
+.info .ru{color:var(--muted);font-size:14px}
+.info .meta{font-size:13px;color:var(--muted);margin-top:8px}
+.info .go{margin-top:10px;align-self:flex-start;background:var(--noir);color:var(--gold);font:600 14px Inter;padding:9px 14px;border-radius:12px}
+.new{display:inline-block;background:#c9993f;color:#1c2130;font:700 11px Inter;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.tip{font-size:13px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
 </style>
 </head>
 <body>
-<div class="top">
-  <select id="chap" aria-label="Глава"></select>
-  <button class="icon" id="modeBtn" title="Перевод под строками">Аа</button>
-  <button class="icon" id="setBtn" title="Настройки">⚙️</button>
-</div>
-
-<div class="page">
-  <div class="cover" id="cover">
-    <div class="rain"></div>
-    <svg class="scene" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="320" cy="30" r="16" fill="#efe2bf" opacity=".85"/>
-      <path d="M0 95 Q60 70 120 84 T240 78 T400 88 V130 H0Z" fill="#141a27"/>
-      <g fill="#0e121c">
-        <rect x="150" y="58" width="96" height="40"/><polygon points="146,60 198,36 250,60"/>
-        <rect x="160" y="44" width="8" height="16"/><rect x="226" y="46" width="8" height="14"/>
-        <rect x="246" y="70" width="34" height="28"/><polygon points="243,72 263,58 283,72"/>
-      </g>
-      <g fill="#f3cf7a"><rect x="168" y="68" width="8" height="10" opacity=".9"/><rect x="214" y="68" width="8" height="10" opacity=".5"/>
-      <rect x="191" y="80" width="10" height="18" fill="#2a2f3e"/><rect x="258" y="80" width="7" height="8" opacity=".8"/></g>
-      <path d="M0 110 Q100 98 200 108 T400 104 V130 H0Z" fill="#0b0e16"/>
-    </svg>
-    <div class="inner">
-    <div class="k">A detective story · Level B1</div>
-    <h1>Death at Glenmore House</h1>
-    <div class="ru">Смерть в Гленмор-Хаусе</div>
-    <div class="how">👆 Нажмите на предложение — появится перевод.<br>
-      <span style="color:#f0c27b;border-bottom:1.5px dotted #f0c27b">Слова с точками</span> — нажмите, чтобы узнать перевод слова.<br>
-      ▶ внизу — книга читается вслух (женский и мужской голоса), текст подсвечивается.<br>
-      <b>Аа</b> вверху — перевод под каждой строкой.</div></div>
-  </div>
-  <div id="book" class="book"></div>
-</div>
-
-<div class="sheet" id="sheet"><div class="in">
-  <button class="x" id="sheetX" aria-label="Закрыть">✕</button>
-  <div id="wordBox"></div>
-  <div class="st" id="sheetTr"></div>
-  <div class="row">
-    <button id="sayEn">🔊 Послушать</button>
-    <button id="fromHere">▶ Читать отсюда</button>
-  </div>
-</div></div>
-
-<div class="bar"><div class="in">
-  <button class="play" id="play" aria-label="Читать вслух">▶</button>
-  <div class="prog"><div class="t" id="progT"></div><div class="b"><i id="progB"></i></div></div>
-</div></div>
-
-<div class="modal" id="modal"><div class="in">
-  <h3>Настройки чтения</h3>
-  <div class="fld"><label>Скорость: <span id="rateV"></span></label>
-    <input type="range" id="rate" min="0.7" max="1.3" step="0.05"></div>
-  <label class="chk"><input type="checkbox" id="withRu"> После каждого предложения читать перевод по-русски</label>
-  <div class="fld"><label>Размер текста</label>
-    <select id="size"><option value="17">Мелкий</option><option value="20">Средний</option><option value="23">Крупный</option></select></div>
-  <p class="note">📱 Установить как приложение: в Chrome нажмите ⋮ → «Установить приложение» (или «Добавить на главный экран»).</p>
-  <p class="note">Если звука нет — проверьте громкость и что телефон не на беззвучном.</p>
-  <button class="done" id="modalOk">Готово</button>
-</div></div>
-
+<header><div class="k">English · с переводом и озвучкой</div><h1>Книжная полка</h1></header>
+<main>
+  <a class="book" href="harbour/">
+    <div class="cover"><svg viewBox="0 0 96 136"><rect width="96" height="136" fill="#23324a"/><circle cx="72" cy="26" r="9" fill="#f3e2b0"/>
+      <polygon points="58,96 62,52 70,52 74,96" fill="#f4efe6"/><rect x="60" y="46" width="12" height="8" fill="#c94f3d"/><polygon points="66,49 96,36 96,62" fill="#f3d699" opacity=".35"/>
+      <rect x="6" y="78" width="12" height="18" fill="#3f7fb3"/><rect x="18" y="72" width="12" height="24" fill="#e2b54a"/><rect x="30" y="80" width="12" height="16" fill="#cf6b7a"/><rect x="42" y="75" width="12" height="21" fill="#5aa07a"/>
+      <rect x="0" y="96" width="96" height="40" fill="#162236"/><text x="48" y="120" text-anchor="middle" font-family="Georgia" font-size="10" fill="#f3d699">Harbour Lane</text></svg></div>
+    <div class="info"><h2>The Bookshop on Harbour Lane<span class="new">НОВАЯ</span></h2><div class="ru">Книжный магазин на Харбор-лейн</div>
+      <div class="meta" id="mHarb">Уровень B1 · роман · 20 глав</div><span class="go">Читать →</span></div>
+  </a>
+  <a class="book" href="glenmore/">
+    <div class="cover"><svg viewBox="0 0 96 136"><rect width="96" height="136" fill="#1b2233"/><circle cx="74" cy="24" r="8" fill="#efe2bf"/>
+      <path d="M0 92 Q30 80 60 86 T96 84 V136 H0Z" fill="#141a27"/><rect x="26" y="70" width="40" height="22" fill="#0b0e16"/><polygon points="22,72 46,56 70,72" fill="#0b0e16"/>
+      <rect x="32" y="76" width="5" height="6" fill="#f3cf7a"/><rect x="54" y="76" width="5" height="6" fill="#f3cf7a" opacity=".6"/>
+      <text x="48" y="118" text-anchor="middle" font-family="Georgia" font-size="10" fill="#d9b46a">Glenmore</text></svg></div>
+    <div class="info"><h2>Death at Glenmore House</h2><div class="ru">Смерть в Гленмор-Хаусе</div>
+      <div class="meta" id="mGlen">Уровень B1 · детектив · 8 глав</div><span class="go">Читать →</span></div>
+  </a>
+  <p class="tip">Место, где вы остановились, в каждой книге запоминается.<br>Новые книги и главы появляются здесь сами.</p>
+</main>
 <script>
-const RAW = String.raw`
-# An Invitation to Glenmore || Приглашение в Гленмор
-In the autumn of 1934, I was twenty-three years old and I had no money. || Осенью 1934 года мне было двадцать три года, и у меня не было денег.
-My name is Ellen Walsh, and I worked as a typist in a small office in Dublin. || Меня зовут Эллен Уолш, и я работала машинисткой в небольшой конторе в Дублине.
-One morning, my boss gave me a letter. || Однажды утром начальник дал мне письмо.
-"A rich old man in Wicklow needs a secretary for two weeks," he said. || «Богатому старику в Уиклоу на две недели нужен секретарь», — сказал он.
-"He pays well, but people say he is difficult." || «Платит он хорошо, но говорят, что с ним трудно».
-I said yes immediately. || Я сразу же согласилась.
-
-The old man's name was Edward Harding, and his house was called Glenmore House. || Старика звали Эдвард Хардинг, а его дом назывался Гленмор-Хаус.
-It stood alone at the end of a long road, between dark hills and a grey lake. || Он стоял одиноко в конце длинной дороги, между тёмными холмами и серым озером.
-When I arrived, it was raining, of course. || Когда я приехала, шёл дождь — разумеется.
-A tall woman in a black dress opened the door. || Дверь открыла высокая женщина в чёрном платье.
-"I'm Mrs Byrne, the housekeeper," she said. || «Я миссис Бёрн, экономка», — сказала она.
-"I have worked here for thirty years. Come in, or you'll catch your death out there." || «Я работаю здесь тридцать лет. Заходите, а то простудитесь насмерть».
-
-Mr Harding was waiting for me in the library. || Мистер Хардинг ждал меня в библиотеке.
-He was a thin man of seventy-five with sharp blue eyes and a walking stick. || Это был худой мужчина семидесяти пяти лет с острыми голубыми глазами и тростью.
-"You're late," he said. || «Вы опоздали», — сказал он.
-"The train was late, sir," I answered. || «Опоздал поезд, сэр», — ответила я.
-"Then the train is a fool, and you are not," he said, and for a moment he almost smiled. || «Значит, дурак — поезд, а не вы», — сказал он и на мгновение почти улыбнулся.
-I decided that I liked him. || Я решила, что он мне нравится.
-
-# Dinner and a Warning || Ужин и предупреждение
-That evening, I met the rest of the household at dinner. || В тот вечер за ужином я познакомилась с остальными обитателями дома.
-Thomas Harding, the old man's nephew, was handsome and charming, but his eyes looked tired. || Томас Хардинг, племянник старика, был красив и обаятелен, но глаза у него были усталые.
-Later I learned that he owed money to half of Dublin. || Позже я узнала, что он должен деньги половине Дублина.
-Clara, the niece, was quiet and pretty. || Клара, племянница, была тихой и красивой.
-She wanted to marry a young painter, but her uncle had said no. || Она хотела выйти замуж за молодого художника, но дядя запретил.
-The last guest was Dr Michael Lynch, the family doctor. || Последним гостем был доктор Майкл Линч, семейный врач.
-He was a friendly man with soft hands and a warm voice, and everyone seemed to trust him. || Это был приветливый человек с мягкими руками и тёплым голосом, и, казалось, все ему доверяли.
-
-There was one more person at the table — an old man with a round face and a grey moustache. || За столом был ещё один человек — пожилой мужчина с круглым лицом и седыми усами.
-"This is Patrick Moore," said Mr Harding. || «Это Патрик Мур», — сказал мистер Хардинг.
-"We were at school together sixty years ago." || «Мы вместе учились в школе шестьдесят лет назад».
-"He was a police inspector for forty years, so be careful what you say." || «Сорок лет он был инспектором полиции, так что следите за словами».
-Everybody laughed, but Mr Moore only smiled and looked at each of us in turn. || Все засмеялись, а мистер Мур только улыбнулся и по очереди посмотрел на каждого из нас.
-
-During dessert, Mr Harding put down his spoon. || Во время десерта мистер Хардинг положил ложку.
-"I have news," he said. || «У меня новость», — сказал он.
-"My lawyer, Mr Kelly, is coming here tomorrow afternoon. I am going to change my will." || «Завтра днём сюда приедет мой адвокат, мистер Келли. Я собираюсь изменить завещание».
-The room went silent. || В комнате стало тихо.
-Thomas went white, and Clara looked down at her plate. || Томас побледнел, а Клара опустила глаза в тарелку.
-Dr Lynch dropped his glass, and red wine ran across the white tablecloth. || Доктор Линч уронил бокал, и красное вино растеклось по белой скатерти.
-"Someone in this house has lied to me," Mr Harding said quietly. || «Кто-то в этом доме мне лгал», — тихо сказал мистер Хардинг.
-"Tomorrow, everyone will know the truth." || «Завтра все узнают правду».
-
-Outside, the storm was getting worse. || Снаружи буря становилась всё сильнее.
-At ten o'clock, Mrs Byrne told us that a tree had fallen across the road. || В десять часов миссис Бёрн сообщила нам, что на дорогу упало дерево.
-The telephone was dead too. || Телефон тоже не работал.
-We were cut off from the world. || Мы были отрезаны от мира.
-
-# A Long Night || Долгая ночь
-I could not sleep that night. || В ту ночь я не могла уснуть.
-The wind was screaming around the house, and the old windows were shaking. || Ветер выл вокруг дома, и старые окна дрожали.
-At ten o'clock, I saw Clara on the stairs with a cup of cocoa on a saucer. || В десять часов я увидела на лестнице Клару с чашкой какао на блюдце.
-"Mrs Byrne made it for Uncle Edward," she said. "He drinks it every night." || «Миссис Бёрн приготовила это для дяди Эдварда, — сказала она. — Он пьёт его каждый вечер».
-At half past ten, I heard angry voices from the library. || В половине одиннадцатого я услышала из библиотеки сердитые голоса.
-It was Thomas: "Please, Uncle, just this one time!" || Это был Томас: «Пожалуйста, дядя, всего один раз!»
-"Not one more penny!" shouted the old man. || «Больше ни пенни!» — закричал старик.
-A door banged, and I heard Thomas run up the stairs. || Хлопнула дверь, и я услышала, как Томас взбежал по лестнице.
-
-At eleven o'clock, I went down to the library with some letters for Mr Harding to sign. || В одиннадцать часов я спустилась в библиотеку с письмами, которые мистер Хардинг должен был подписать.
-Dr Lynch was just coming out. || Доктор Линч как раз выходил оттуда.
-"I gave him his heart medicine and a glass of water," he said with a kind smile. || «Я дал ему лекарство для сердца и стакан воды», — сказал он с доброй улыбкой.
-"He's very tired. Leave the letters until the morning, my dear." || «Он очень устал. Оставьте письма до утра, дорогая».
-So I went back to bed. || И я вернулась в постель.
-Much later — perhaps at one o'clock — I heard soft footsteps on the stairs, and then the sound of running water in the kitchen. || Гораздо позже — может быть, в час ночи — я услышала тихие шаги на лестнице, а потом шум льющейся воды на кухне.
-I thought it was Mrs Byrne, and at last I fell asleep. || Я подумала, что это миссис Бёрн, и наконец уснула.
-
-# Death in the Library || Смерть в библиотеке
-In the morning, a scream woke the whole house. || Утром крик разбудил весь дом.
-I ran downstairs in my dressing gown. || Я сбежала вниз в халате.
-Mrs Byrne was standing at the library door with her hands over her mouth. || Миссис Бёрн стояла у дверей библиотеки, зажав рот руками.
-Mr Harding was sitting in his armchair by the cold fireplace. || Мистер Хардинг сидел в кресле у остывшего камина.
-His eyes were open, but he was dead. || Его глаза были открыты, но он был мёртв.
-On the small table beside him stood a cup with a little cocoa at the bottom. || На столике рядом с ним стояла чашка, на дне которой оставалось немного какао.
-Dr Lynch pushed past us and bent over the body. || Доктор Линч протиснулся мимо нас и склонился над телом.
-"Poison," he said. "Don't touch the cocoa! Someone put poison in his cocoa." || «Яд, — сказал он. — Не трогайте какао! Кто-то подсыпал яд ему в какао».
-Everyone turned to look at Clara. || Все повернулись и посмотрели на Клару.
-"I only brought it to him!" she cried. "I didn't do anything!" || «Я только принесла его ему! — закричала она. — Я ничего не делала!»
-
-Mr Moore came in slowly, still in his slippers. || Мистер Мур вошёл медленно, всё ещё в тапочках.
-He did not look at the body first. He looked at the room. || Сначала он посмотрел не на тело. Он посмотрел на комнату.
-"The road is closed and the telephone is dead," he said. || «Дорога закрыта, а телефон не работает», — сказал он.
-"So, for now, I am the police here." || «Так что пока полиция здесь — это я».
-"Nobody leaves this house, and nobody touches anything." || «Никто не покидает этот дом, и никто ничего не трогает».
-Then he bent down and picked up something from the floor beside the chair. || Затем он наклонился и поднял что-то с пола возле кресла.
-It was a saucer, and it was perfectly clean. || Это было блюдце, и оно было совершенно чистым.
-"Interesting," he said, and put it carefully on the desk. || «Интересно», — сказал он и аккуратно положил его на письменный стол.
-
-# Questions || Вопросы
-Mr Moore spoke to each of us in the dining room, one by one. || Мистер Мур поговорил с каждым из нас в столовой, по одному.
-He asked me to sit in the corner and write everything down. || Он попросил меня сесть в углу и всё записывать.
-"You are a secretary, Miss Walsh," he said. "And you notice things. I can see it." || «Вы секретарь, мисс Уолш, — сказал он. — И вы замечаете детали. Я это вижу».
-
-Thomas admitted everything at once. || Томас сразу во всём признался.
-"Yes, I asked him for money, and yes, we argued," he said. || «Да, я просил у него денег, и да, мы поссорились», — сказал он.
-"But when I left at a quarter to eleven, he was alive and very angry." || «Но когда я ушёл без четверти одиннадцать, он был жив и очень зол».
-"He told me that he was going to change his will. I thought he wanted to cut me out." || «Он сказал мне, что собирается изменить завещание. Я думал, он хочет лишить меня наследства».
-
-Clara was crying. || Клара плакала.
-"Mrs Byrne made the cocoa in the kitchen, and I took it to the library at ten," she said. || «Миссис Бёрн приготовила какао на кухне, а я отнесла его в библиотеку в десять», — сказала она.
-"Uncle Edward drank some of it while I was there. He even gave a little to Biddy." || «Дядя Эдвард выпил немного при мне. Он даже дал чуть-чуть Бидди».
-"Biddy?" asked Mr Moore. || «Бидди?» — спросил мистер Мур.
-"His old cat. He always poured a little cocoa into the saucer for her." || «Его старая кошка. Он всегда наливал ей немного какао в блюдце».
-At that moment, a fat grey cat walked into the room, jumped onto Mr Moore's knees and began to purr. || В этот момент толстая серая кошка вошла в комнату, запрыгнула мистеру Муру на колени и замурлыкала.
-Mr Moore stroked her and smiled for the first time that morning. || Мистер Мур погладил её и впервые за то утро улыбнулся.
-
-Mrs Byrne was angry rather than sad. || Миссис Бёрн была скорее сердита, чем печальна.
-"I made his cocoa for thirty years, and nobody ever got sick," she said. || «Тридцать лет я готовила ему какао, и никто ни разу не заболел», — сказала она.
-"And another thing, sir. Every night I leave the glasses in the library and wash them in the morning." || «И ещё кое-что, сэр. Каждый вечер я оставляю стаканы в библиотеке и мою их утром».
-"But this morning, the doctor's water glass was back in the kitchen cupboard, washed and dry." || «Но сегодня утром стакан доктора стоял в кухонном шкафу — вымытый и сухой».
-"Somebody washed it in the night. And it wasn't me." || «Кто-то вымыл его ночью. И это была не я».
-
-Dr Lynch was calm and helpful. || Доктор Линч был спокоен и охотно помогал.
-"I gave Edward his medicine at eleven and went straight to bed," he said. || «Я дал Эдварду лекарство в одиннадцать и сразу пошёл спать», — сказал он.
-"Poor Clara. Young people do terrible things for love." || «Бедная Клара. Молодые люди совершают ужасные поступки ради любви».
-Mr Moore said nothing, but I saw him look for a long time at the doctor's soft white hands. || Мистер Мур ничего не сказал, но я заметила, как долго он смотрел на мягкие белые руки доктора.
-
-# The Black Notebook || Чёрная записная книжка
-In the afternoon, the rain stopped, but the road was still closed. || Днём дождь прекратился, но дорога всё ещё была закрыта.
-Mr Moore asked me to help him search the old man's desk. || Мистер Мур попросил меня помочь ему обыскать стол старика.
-"Edward was a careful man," he said. "He wrote everything down." || «Эдвард был аккуратным человеком, — сказал он. — Он всё записывал».
-"And last year he told me that he had left some money to his doctor in his will." || «А в прошлом году он сказал мне, что оставил по завещанию деньги своему врачу».
-In a locked drawer, we found a small black notebook. || В запертом ящике мы нашли маленькую чёрную записную книжку.
-Most of the pages were about money — bills, letters, small loans. || Большинство страниц было о деньгах — счета, письма, небольшие займы.
-On the last page, there were only three lines in the old man's shaky handwriting. || На последней странице было всего три строчки, написанные дрожащим почерком старика.
-Mr Moore read them aloud. || Мистер Мур прочитал их вслух.
-"M. L. — two thousand pounds, 1931. Never paid back." || «М. Л. — две тысячи фунтов, 1931. Так и не вернул».
-"M. L. — the medicine makes me worse, not better. Why?" || «М. Л. — от лекарства мне хуже, а не лучше. Почему?»
-"Tell Kelly: take him out of the will." || «Сказать Келли: исключить его из завещания».
-I looked at Mr Moore, and my heart was beating fast. || Я посмотрела на мистера Мура, и сердце у меня забилось быстрее.
-"M. L.," I whispered. "Michael Lynch." || «М. Л., — прошептала я. — Майкл Линч».
-"Everybody thought the new will was about Thomas or Clara," said Mr Moore. || «Все думали, что новое завещание касается Томаса или Клары», — сказал мистер Мур.
-"That is exactly what the murderer wanted us to think." || «Именно так убийца и хотел, чтобы мы думали».
-
-# The Truth || Правда
-At six o'clock, Mr Moore asked everybody to come to the library. || В шесть часов мистер Мур попросил всех прийти в библиотеку.
-The fire was lit, and the room looked warm and ordinary, but nobody sat down. || В камине горел огонь, комната выглядела тёплой и обычной, но никто не сел.
-"This morning," Mr Moore began, "Dr Lynch told us at once that the poison was in the cocoa." || «Сегодня утром, — начал мистер Мур, — доктор Линч сразу сказал нам, что яд был в какао».
-"But Edward gave some of that cocoa to his cat." || «Но Эдвард дал немного этого какао своей кошке».
-"The saucer was licked clean, and Biddy is alive and very well." || «Блюдце вылизано дочиста, а Бидди жива и прекрасно себя чувствует».
-At the sound of her name, the cat opened one eye on the hearth rug. || Услышав своё имя, кошка на коврике у камина приоткрыла один глаз.
-"So the cocoa was innocent." || «Значит, какао ни при чём».
-"But something else came into this room after ten o'clock: a glass of water and some medicine, at eleven." || «Но после десяти в эту комнату попало кое-что другое: стакан воды и лекарство — в одиннадцать».
-"And at one o'clock in the morning, Miss Walsh heard someone go down to the kitchen and wash something." || «А в час ночи мисс Уолш слышала, как кто-то спустился на кухню и что-то мыл».
-"Why would anyone wash a glass in the middle of the night? Only if the glass could tell a story." || «Зачем мыть стакан посреди ночи? Только если этот стакан мог бы что-то рассказать».
-Dr Lynch laughed, but it was not a real laugh. || Доктор Линч рассмеялся, но смех был ненастоящим.
-"This is nonsense, Patrick. Why would I kill my oldest patient?" || «Это чепуха, Патрик. Зачем мне убивать своего самого давнего пациента?»
-Mr Moore held up the black notebook. || Мистер Мур поднял чёрную записную книжку.
-"Because Edward lent you two thousand pounds, and you never paid it back." || «Потому что Эдвард одолжил вам две тысячи фунтов, а вы их так и не вернули».
-"Because he began to wonder why your medicine was making him weaker." || «Потому что он начал задумываться, почему ваше лекарство делает его слабее».
-"And because under the old will you get money, and tomorrow Mr Kelly was going to take it away." || «И потому что по старому завещанию вы получаете деньги, а завтра мистер Келли должен был это отменить».
-For a long moment, nobody moved. || Долгое мгновение никто не двигался.
-Then Dr Lynch ran for the door. || Потом доктор Линч бросился к двери.
-But where could he go? || Но куда он мог деться?
-The road was closed, the lake was black and cold, and night was falling. || Дорога была закрыта, озеро было чёрным и холодным, и наступала ночь.
-Thomas caught him in the hall. || Томас поймал его в холле.
-The doctor sat down on the stairs and covered his face with his soft white hands. || Доктор сел на ступеньки и закрыл лицо своими мягкими белыми руками.
-
-# After the Storm || После бури
-The next morning, men from the village cleared the road, and the Gardaí came from Wicklow town. || На следующее утро мужчины из деревни расчистили дорогу, и из города Уиклоу приехала полиция.
-They found a small brown bottle in the doctor's bag, and Dr Lynch told them everything. || В сумке доктора нашли маленький коричневый пузырёк, и доктор Линч всё рассказал.
-Mr Kelly, the lawyer, arrived at noon, one day too late. || Адвокат мистер Келли приехал в полдень — на день позже, чем нужно.
-Under the old will, the house went to Clara, and the money was shared between Clara and Thomas. || По старому завещанию дом достался Кларе, а деньги поделили между Кларой и Томасом.
-Clara wrote to her painter that same afternoon. || Клара написала своему художнику в тот же день.
-Thomas promised to pay all his debts and never to play cards again. || Томас пообещал выплатить все долги и больше никогда не играть в карты.
-Mrs Byrne said, "I'll believe it when I see it," but she made him a big breakfast anyway. || Миссис Бёрн сказала: «Поверю, когда увижу», — но всё равно приготовила ему большой завтрак.
-
-Before I left, I asked Mr Moore one question. || Перед отъездом я задала мистеру Муру один вопрос.
-"How did you know? Everyone suspected Thomas or Clara." || «Как вы догадались? Все подозревали Томаса или Клару».
-He smiled and scratched Biddy behind the ears. || Он улыбнулся и почесал Бидди за ушами.
-"People always look at the person who has the most to lose, Miss Walsh," he said. || «Люди всегда смотрят на того, кто может потерять больше всех, мисс Уолш», — сказал он.
-"I prefer to look at the person who has the most to hide." || «А я предпочитаю смотреть на того, кому больше всех есть что скрывать».
-"And never forget the cat." || «И никогда не забывайте про кошку».
-On the train back to Dublin, I opened my notebook and began to write this story. || В поезде обратно в Дублин я открыла блокнот и начала записывать эту историю.
-`;
-
-const GLOSS = {
- "typist":"машинистка","boss":"начальник","immediately":"сразу, немедленно","housekeeper":"экономка",
- "catch your death":"простудиться насмерть (разг.)","walking stick":"трость","fool":"дурак",
- "household":"все, кто живёт в доме","nephew":"племянник","charming":"обаятельный","owed":"был должен",
- "niece":"племянница","painter":"художник","trust":"доверять","moustache":"усы","in turn":"по очереди",
- "lawyer":"адвокат","my will":"моё завещание","his will":"его завещание","the will":"завещание",
- "new will":"новое завещание","old will":"старое завещание","went silent":"затихла","went white":"побледнел",
- "tablecloth":"скатерть","lied":"лгал, врал","storm":"буря, шторм","cut off":"отрезаны","screaming":"выл, визжал",
- "saucer":"блюдце","penny":"пенни (монета)","banged":"хлопнула","footsteps":"шаги","dressing gown":"халат",
- "armchair":"кресло","fireplace":"камин","poison":"яд","pushed past":"протиснулся мимо","bent over":"склонился над",
- "slippers":"тапочки","bent down":"наклонился","perfectly":"совершенно","notice":"замечаете","admitted":"признал",
- "argued":"поссорились","cut me out":"лишить меня наследства","purr":"мурлыкать","stroked":"погладил",
- "rather than":"скорее чем","cupboard":"шкаф","calm":"спокойный","search":"обыскать","drawer":"ящик",
- "loans":"займы","shaky":"дрожащий","handwriting":"почерк","aloud":"вслух","paid back":"вернул (долг)",
- "whispered":"прошептала","murderer":"убийца","ordinary":"обычный","licked":"вылизано","hearth rug":"коврик у камина",
- "innocent":"невиновный","nonsense":"чепуха","lent":"одолжил","wonder":"задумываться, удивляться","weaker":"слабее",
- "covered":"закрыл","cleared":"расчистили","gardaí":"ирландская полиция (Гарда)","debts":"долги",
- "i'll believe it when i see it":"поверю, когда увижу","anyway":"всё равно","suspected":"подозревали",
- "scratched":"почесал","to lose":"потерять","to hide":"скрывать","prefer":"предпочитаю","handsome":"красивый (о мужчине)",
- "spoon":"ложка","dropped":"уронил","sharp":"острый, проницательный","exactly":"именно, точно","clean":"чистый",
- "medicine":"лекарство","outside":"снаружи","shaking":"дрожали","at last":"наконец","beside":"рядом с"
-};
-
-/* ---------- parse ---------- */
-const chapters = [];
-RAW.trim().split("\n").forEach(line=>{
-  line = line.trim();
-  if(line.startsWith("# ")){
-    const [en,ru] = line.slice(2).split("||").map(s=>s.trim());
-    chapters.push({en, ru, paras:[[]]});
-  } else if(!line){
-    const c = chapters[chapters.length-1];
-    if(c && c.paras[c.paras.length-1].length) c.paras.push([]);
-  } else {
-    const [en,ru] = line.split("||").map(s=>s.trim());
-    chapters[chapters.length-1].paras[chapters[chapters.length-1].paras.length-1].push({en,ru});
-  }
-});
-chapters.forEach(c=>{ c.paras = c.paras.filter(p=>p.length); c.flat = c.paras.flat(); });
-
-/* ---------- helpers ---------- */
-const $ = id=>document.getElementById(id);
-const store = {
-  get(k,d){ try{ const v=localStorage.getItem("glen-"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
-  set(k,v){ try{ localStorage.setItem("glen-"+k,JSON.stringify(v)); }catch(e){} }
-};
-const esc = s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const keys = Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
-const gRe = new RegExp("(^|[^A-Za-zÀ-ÿ'])(" + keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")(?![A-Za-zÀ-ÿ])","gi");
-function markup(en){
-  return esc(en).replace(gRe,(m,pre,w)=>`${pre}<span class="g" data-k="${w.toLowerCase()}">${w}</span>`);
-}
-
-/* ---------- state ---------- */
-let ch = store.get("ch",0); if(ch>=chapters.length) ch=0;
-let cur = store.get("pos",0);
-let lines = store.get("lines",false);
-const set = { rate:store.get("rate2",1), withRu:store.get("withRu",false), size:store.get("size","20"),
-  enVoice:store.get("enVoice",""), ruVoice:store.get("ruVoice","") };
-let playing=false, token=0, wakeLock=null;
-
-/* ---------- render ---------- */
-$("chap").innerHTML = chapters.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c.en)}</option>`).join("");
-function render(){
-  const c = chapters[ch];
-  $("chap").value = ch;
-  $("cover").style.display = ch===0 ? "" : "none";
-  let n=0, html = `<h2>Chapter ${ch+1}. ${esc(c.en)}</h2><div class="h2ru">Глава ${ch+1}. ${esc(c.ru)}</div>`;
-  html += `<div class="${lines?"lines":""}">`;
-  c.paras.forEach(p=>{
-    html += "<p>";
-    p.forEach(s=>{ html += `<span class="s" data-i="${n}">${markup(s.en)}<span class="tr">${esc(s.ru)}</span></span> `; n++; });
-    html += "</p>";
-  });
-  html += "</div>";
-  html += ch<chapters.length-1 ? `<button class="next" id="nextCh">Следующая глава →</button>` : `<div class="end">THE END · КОНЕЦ</div>`;
-  $("book").innerHTML = html;
-  document.querySelectorAll(".book p").forEach(p=>p.style.fontSize=set.size+"px");
-  if($("nextCh")) $("nextCh").onclick=()=>goChapter(ch+1);
-  $("modeBtn").style.background = lines ? "var(--accent-soft)" : "";
-  if(cur>=c.flat.length) cur=0;
-  progress();
-}
-function progress(){
-  const c=chapters[ch];
-  $("progT").textContent = `Глава ${ch+1} из ${chapters.length} · ${cur+1}/${c.flat.length}`;
-  $("progB").style.width = ((cur+1)/c.flat.length*100)+"%";
-}
-function sEl(i){ return document.querySelector(`.s[data-i="${i}"]`); }
-function goChapter(i){ stop(); ch=i; cur=0; store.set("ch",ch); store.set("pos",0); hideSheet(); render(); window.scrollTo({top:0}); }
-
-/* ---------- sheet ---------- */
-let sheetIdx=0, sheetWord="";
-function showSheet(i, word){
-  sheetIdx=i; sheetWord=word||"";
-  document.querySelectorAll(".s.sel").forEach(e=>e.classList.remove("sel"));
-  const el=sEl(i); if(el) el.classList.add("sel");
-  const s=chapters[ch].flat[i];
-  $("wordBox").innerHTML = word ? `<div class="w">${esc(word)}</div><div class="wt">${esc(GLOSS[word.toLowerCase()]||"")}</div>` : "";
-  $("sheetTr").textContent = s.ru;
-  $("sayEn").textContent = word ? "🔊 Слово" : "🔊 Послушать";
-  $("sheet").classList.add("on");
-}
-function hideSheet(){ $("sheet").classList.remove("on"); document.querySelectorAll(".s.sel").forEach(e=>e.classList.remove("sel")); }
-$("sheetX").onclick=hideSheet;
-$("book").addEventListener("click",e=>{
-  const s=e.target.closest(".s"); if(!s) return;
-  const g=e.target.closest(".g");
-  showSheet(+s.dataset.i, g ? g.textContent : "");
-});
-$("sayEn").onclick=()=>{ stop(); getCtx(); const my=++token;
-  const gi = sheetWord ? GKEYS.indexOf(sheetWord.toLowerCase()) : -1;
-  (gi>=0 ? gl().then(G=>G[gi]) : pack(ch).then(P=>P.e[sheetIdx])).then(src=>playFile(src,my, gi>=0?`g${gi}`:`e${ch}_${sheetIdx}`)).catch(()=>alertBox("Не удалось загрузить звук.")); };
-$("fromHere").onclick=()=>{ hideSheet(); cur=sheetIdx; start(); };
-
-/* ---------- audio ---------- */
-const GKEYS = Object.keys(GLOSS);
-const au = new Audio(); au.preload="auto";
-let wakeLockDummy=null;
-let ctx=null, curSrc=null; const bc={};
-function getCtx(){ if(!ctx){ const C=window.AudioContext||window.webkitAudioContext; if(C) ctx=new C(); } if(ctx&&ctx.state!=="running") ctx.resume().catch(()=>{}); return ctx; }
-function b2a(b64){ const bin=atob(b64), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u.buffer; }
-function buf(key,b64){ if(!bc[key]) bc[key]=new Promise((res,rej)=>ctx.decodeAudioData(b2a(b64),res,rej)).catch(e=>{ delete bc[key]; throw e; }); return bc[key]; }
-function playBuf(b,my){ return new Promise(res=>{ if(my!==token) return res();
-  const s=ctx.createBufferSource(); s.buffer=b; s.playbackRate.value=set.rate; s.connect(ctx.destination);
-  curSrc=s; s.onended=()=>{ if(curSrc===s) curSrc=null; res(); }; s.start(); }); }
-function playFile(src, my, key){
-  if(getCtx()){ return buf(key||("x"+src.length+src.slice(40,80)),src).then(b=>playBuf(b,my)).catch(()=>{}); }
-  return new Promise(res=>{
-    if(my!==token) return res();
-    let done=false; const fin=()=>{ if(!done){ done=true; au.onended=au.onerror=null; res(); } };
-    au.onended=fin; au.onerror=fin;
-    au.src="data:audio/mpeg;base64,"+src; au.playbackRate=set.rate;
-    const p=au.play(); if(p&&p.catch) p.catch(()=>{ if(my===token){ stop(); alertBox("Нажмите ▶ ещё раз, чтобы включить звук."); } fin(); });
-  });
-}
-const packs={};
-function pack(i){ if(!packs[i]) packs[i]=fetch(`a/c${i}.json?v=6`).then(r=>r.json()).catch(e=>{ delete packs[i]; throw e; }); return packs[i]; }
-let gpack=null; function gl(){ if(!gpack) gpack=fetch("a/g.json?v=6").then(r=>r.json()).catch(e=>{ gpack=null; throw e; }); return gpack; }
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function keepAwake(){ try{ if("wakeLock" in navigator && !wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>wakeLock=null);} }catch(e){} }
-function release(){ try{ wakeLock&&wakeLock.release(); wakeLock=null; }catch(e){} }
-
-async function loop(my){
-  while(playing && my===token){
-    const c=chapters[ch];
-    document.querySelectorAll(".s.reading").forEach(e=>e.classList.remove("reading"));
-    let P; try{ P=await pack(ch); }catch(e){ stop(); alertBox("Не удалось загрузить звук. Проверьте интернет и нажмите ▶ ещё раз."); return; }
-    if(my!==token) return;
-    if(ch<chapters.length-1) pack(ch+1).catch(()=>{});
-    if(cur===0){ window.scrollTo({top:0,behavior:"smooth"}); await playFile(P.t,my,`t${ch}`); if(my!==token) return; await wait(500); }
-    const el=sEl(cur); if(el){ el.classList.add("reading"); el.scrollIntoView({block:"center",behavior:"smooth"}); }
-    progress(); store.set("pos",cur);
-    if(ctx){ if(cur+1<c.flat.length){ buf(`e${ch}_${cur+1}`,P.e[cur+1]).catch(()=>{}); if(set.withRu) buf(`r${ch}_${cur+1}`,P.r[cur+1]).catch(()=>{}); } if(set.withRu) buf(`r${ch}_${cur}`,P.r[cur]).catch(()=>{}); }
-    await playFile(P.e[cur],my,`e${ch}_${cur}`); if(my!==token) return;
-    if(set.withRu){ await wait(150); await playFile(P.r[cur],my,`r${ch}_${cur}`); if(my!==token) return; }
-    if(set.withRu) await wait(300); if(my!==token) return;
-    if(cur < c.flat.length-1) cur++;
-    else if(ch < chapters.length-1){ ch++; cur=0; store.set("ch",ch); render(); await wait(800); }
-    else { stop(); return; }
-  }
-}
-function start(){
-  getCtx();
-  playing=true; const my=++token; $("play").textContent="⏸"; keepAwake(); loop(my);
-}
-function stop(){
-  playing=false; token++; $("play").textContent="▶"; try{ au.pause(); }catch(e){} try{ if(curSrc){ curSrc.onended=null; curSrc.stop(); curSrc=null; } }catch(e){}
-  document.querySelectorAll(".s.reading").forEach(e=>e.classList.remove("reading")); release();
-}
-function alertBox(t){ $("wordBox").innerHTML=""; $("sheetTr").textContent=t; $("sheet").classList.add("on"); }
-$("play").onclick=()=> playing?stop():start();
-
-/* ---------- controls ---------- */
-$("chap").onchange=e=>goChapter(+e.target.value);
-$("modeBtn").onclick=()=>{ lines=!lines; store.set("lines",lines); const p=playing; render(); if(p){ const el=sEl(cur); el&&el.classList.add("reading"); } };
-$("setBtn").onclick=()=>$("modal").classList.add("on");
-$("modalOk").onclick=()=>$("modal").classList.remove("on");
-$("modal").onclick=e=>{ if(e.target.id==="modal") $("modal").classList.remove("on"); };
-$("rate").value=set.rate; $("rateV").textContent=set.rate+"×";
-$("rate").oninput=e=>{ set.rate=+e.target.value; $("rateV").textContent=set.rate+"×"; store.set("rate2",set.rate); };
-$("withRu").checked=set.withRu; $("withRu").onchange=e=>{ set.withRu=e.target.checked; store.set("withRu",set.withRu); };
-$("size").value=set.size; $("size").onchange=e=>{ set.size=e.target.value; store.set("size",set.size); document.querySelectorAll(".book p").forEach(p=>p.style.fontSize=set.size+"px"); };
-
-render(); pack(ch).catch(()=>{}); gl().catch(()=>{});
-if(cur>0){ const el=sEl(cur); if(el){ el.classList.add("sel"); setTimeout(()=>el.scrollIntoView({block:"center"}),300); } }
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&playing) keepAwake(); });
+function g(k){try{const v=localStorage.getItem(k);return v===null?null:JSON.parse(v)}catch(e){return null}}
+const gc=g("glen-ch"), hc=g("harb-ch");
+if(gc!==null) document.getElementById("mGlen").textContent="Вы остановились на главе "+(gc+1)+" из 8";
+if(hc!==null) document.getElementById("mHarb").textContent="Вы остановились на главе "+(hc+1)+" из 20";
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>
